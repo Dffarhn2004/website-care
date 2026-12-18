@@ -10,7 +10,7 @@ const STEPS: Step[] = [
   { no: 3, judul: 'Gabung soal kembar', angka: '333', ket: 'kelompok soal kembar', detail: 'Audit kemiripan menemukan 333 kelompok soal kembar atau hampir kembar (1.874 tugas). Satu kelompok tidak pernah terbelah, supaya tidak muncul di latihan sekaligus di ujian.' },
   { no: 4, judul: 'Jalankan 2 model', angka: '7.282', ket: 'baris data', detail: 'Setiap soal dijalankan ke Luna dan Astra: 3.641 × 2 baris, masing-masing dengan label lulus atau gagal.' },
   { no: 5, judul: 'Hitung fitur', angka: '39', ket: 'kolom', detail: '34 fitur struktural dan 5 fitur semantik, semuanya dihitung sebelum soal dijalankan.' },
-  { no: 6, judul: 'Bagi 60/20/20', angka: '60·20·20', ket: 'latih · kalibrasi · uji', detail: '2.185 / 728 / 728 tugas. Bagian uji disegel dan baru dibuka sekali di akhir.' },
+  { no: 6, judul: 'Bagi 60/20/20', angka: '60·20·20', ket: 'latih · kalibrasi · uji', detail: '2.185 / 729 / 727 tugas. Bagian uji disegel dan baru dibuka sekali di akhir.' },
 ]
 
 export default function Pipeline() {
