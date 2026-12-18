@@ -70,14 +70,10 @@ export default function RetryChain() {
         <Stat label="pengguna menunggu" v={`${n} putaran`} warn={n > 1} />
       </Box>
 
-      <Box x={96} y={648} w={1408} h={118} style={{ background: 'var(--badL, #FCE3DD)', borderRadius: 20, padding: '14px 28px', fontSize: 24, lineHeight: 1.38 }}>
-        <b style={{ color: 'var(--bad)' }}>Lebih buruk lagi:</b> kalau salahnya tampak valid, tidak ada yang mencoba ulang. Contoh nyata dari uji coba (<span className="mono">multiple_136</span>): Luna mengisi <span className="mono">type = "violent crime"</span>, padahal yang benar <span className="mono">"violent"</span>. Format valid, tidak ada error, dan soal tidak pernah naik ke Astra.
-      </Box>
-
-      <T x={96} y={790} w={1100} size={34} style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic' }}>
+      <T x={96} y={700} w={1100} size={38} style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic' }}>
         Jadi model yang tepat harus dipilih di awal.
       </T>
-      <button onClick={() => { setAuto((a) => !a); if (!auto) setT(0) }} className="pill" style={{ position: 'absolute', left: 1330, top: 794, fontSize: 20, cursor: 'pointer' }}>
+      <button onClick={() => { setAuto((a) => !a); if (!auto) setT(0) }} className="pill" style={{ position: 'absolute', left: 1330, top: 706, fontSize: 20, cursor: 'pointer' }}>
         {auto ? '⏸ Jeda' : '▶ Putar'}
       </button>
       <T x={96} y={846} w={1200} size={19} color="var(--mute)" style={{ fontStyle: 'italic' }}>
