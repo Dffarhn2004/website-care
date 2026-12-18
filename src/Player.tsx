@@ -167,6 +167,7 @@ export default function Player() {
           <div className="stage" key={e.id} style={{ transform: `scale(${k})` }}>
             {Comp ? <Comp /> : <div dangerouslySetInnerHTML={{ __html: e.html ?? '' }} />}
             <div className="pgnum">{idx + 1}</div>
+            {e.interactive && <div className="ibadge">Interaktif</div>}
           </div>
         </div>
       </div>
@@ -189,7 +190,6 @@ export default function Player() {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
         <span className="sep" />
-        {e.interactive && <span className="badge">interaktif</span>}
         <button className="txt" onClick={() => setNotes((v) => !v)} aria-pressed={notes} title="Catatan pembicara (N)">
           Catatan
         </button>

@@ -61,3 +61,4 @@ body{font-family:'Segoe UI','Segoe UI Variable',system-ui,-apple-system,Calibri,
 .s button.stepbox:hover{transform:translateY(-3px)}
 
 @media (max-width:820px){.chap{min-width:0}.chap-lab{display:none}.chapters{height:30px}}
+.ibadge{position:absolute;right:48px;top:26px;font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#188F61;border-radius:999px;padding:6px 18px;pointer-events:none;box-shadow:0 4px 12px rgba(24,143,97,.35)}

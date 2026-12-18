@@ -65,7 +65,7 @@ export const DECK: Entry[] = [
     interactive: true,
     comp: Pipeline,
     notes:
-      'Beginilah perjalanan data dari BFCL mentah sampai menjadi dataset beku. Mulai dari 4.696 tugas di 19 kategori berskor. Saya hanya memakai pemanggilan fungsi satu giliran, jadi multi-turn, web search, dan memory dibuang, tersisa 3.641 tugas. Soal kembar atau hampir kembar digabung menjadi 3.377 kelompok supaya tidak bocor antara data latih dan uji. Lalu kedua model mengerjakan semua soal sehingga ada 7.282 baris, dan untuk tiap soal dihitung 13 fitur. Terakhir data dibagi 60, 20, 20 menurut kelompok, dan final test disegel. Klik tiap tahap untuk melihat rinciannya.',
+      'Beginilah perjalanan data dari BFCL mentah sampai menjadi dataset beku. Mulai dari 4.696 tugas di 19 kategori berskor. Saya hanya memakai pemanggilan fungsi satu giliran, jadi multi-turn, web search, dan memory dibuang, tersisa 3.641 tugas. Soal kembar atau hampir kembar dikelompokkan: ada 333 kelompok yang memuat 1.874 tugas, dan satu kelompok tidak pernah terbelah supaya tidak bocor antara data latih dan uji. Lalu kedua model mengerjakan semua soal sehingga ada 7.282 baris, dan untuk tiap soal dihitung 39 kolom fitur. Terakhir data dibagi 60, 20, 20 menurut kelompok, dan final test disegel. Klik tiap tahap untuk melihat rinciannya.',
   },
   html(12),
   {
