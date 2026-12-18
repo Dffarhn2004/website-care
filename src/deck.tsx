@@ -10,6 +10,7 @@ import FiturContoh from './slides/FiturContoh'
 import CareFlow from './slides/CareFlow'
 import ReceiptFlow from './slides/ReceiptFlow'
 import RetryChain from './slides/RetryChain'
+import AgenticIntro from './slides/AgenticIntro'
 
 export type Entry = {
   id: string
@@ -34,6 +35,15 @@ const comp = (old: number, c: ComponentType): Entry => {
 
 export const DECK: Entry[] = [
   html(1, 'Judul'),
+  {
+    id: 'agentik',
+    title: 'Apa itu agentik?',
+    kick: '1 · MASALAH',
+    interactive: true,
+    comp: AgenticIntro,
+    notes:
+      'Sebelum bicara biaya, kita samakan dulu istilahnya. LLM biasa hanya menjawab: ada pertanyaan, ada jawaban, satu panggilan. Sistem agentik bertindak untuk mencapai tujuan. Misalnya saya minta pesankan tiket pesawat ke Bali. Ia memutuskan sendiri langkahnya: mencari penerbangan, membandingkan harga dan jam, mengisi data penumpang, lalu memesan dan membayar. Tiap langkah ia memakai alat atau fungsi, melihat hasilnya, lalu memutuskan langkah berikutnya. Langkah dan nama fungsi di sini hanya ilustrasi. Yang penting, biasanya tiap langkah adalah satu panggilan model, jadi satu tugas agentik berarti banyak panggilan, dan tiap panggilan ada tagihannya. Memanggil fungsi yang tepat dengan parameter yang tepat itulah yang diukur benchmark BFCL yang saya pakai.',
+  },
   html(2),
   {
     id: 'skala',
