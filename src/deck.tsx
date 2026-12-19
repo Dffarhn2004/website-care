@@ -10,6 +10,7 @@ import FiturContoh from './slides/FiturContoh'
 import { FiturTextual, FiturTools, FiturSchemaSemantic } from './slides/FiturDetail'
 import CareFlow from './slides/CareFlow'
 import ResearchGap from './slides/ResearchGap'
+import IndustryRouting from './slides/IndustryRouting'
 import ReceiptFlow from './slides/ReceiptFlow'
 import RetryChain from './slides/RetryChain'
 import AgenticIntro from './slides/AgenticIntro'
@@ -70,6 +71,14 @@ export const DECK: Entry[] = [
     kick: '1 · MASALAH · TINJAUAN PUSTAKA',
     comp: ResearchGap,
     notes: "Narasi 1 menit: FrugalGPT mencoba model murah dahulu, RouteLLM belajar preferensi jawaban, dan Switchcraft sudah memprediksi keberhasilan pemanggilan fungsi. Switchcraft v2 (30 Oktober 2026) juga menggunakan Platt Scaling dan threshold tuning. CARE menguji apakah menambahkan batas bawah bootstrap (LCB) sebagai gerbang pemilihan awal memberi manfaat biaya pada keandalan yang sebanding setelah pemulihan. CPST adalah total biaya seluruh tugas dibagi jumlah tugas berhasil. UCCI menggunakan ketidakpastian token keluaran dan isotonic regression; CP-Router memakai conformal prediction; AutoMix memakai self-verification dan POMDP. CARE tidak menawarkan jaminan statistik formal. Jangan mengklaim kalibrasi atau routing pra-eksekusi sebagai kebaruan. Angka ilustrasi untuk pertanyaan penguji: probabilitas terkalibrasi 90%, LCB 75%, ambang 80%; model lolos aturan estimasi titik tetapi tidak lolos gerbang LCB. Ini bukan hasil eksperimen.",
+  },
+  {
+    id: 'industry-routing',
+    title: 'Pemanfaatan multi-model di industri',
+    kick: '1 · MASALAH · PERSPEKTIF INDUSTRI',
+    comp: IndustryRouting,
+    interactive: true,
+    notes: 'Cursor hanya contoh relevansi industri; detail algoritma internal tidak dibahas. Fusion 9Router menjalankan panel model paralel dan judge untuk sintesis pada jalur normal. Jika hanya satu model berhasil, judge dapat dilewati. n+1 adalah jumlah panggilan ilustratif, bukan rasio biaya token. CARE memilih satu model awal dan dapat melakukan pemulihan; biaya embedding dan router tetap perlu diperhitungkan. Kedua produk bukan baseline eksperimen.',
   },
   comp(6, CareFlow),
   html(7),
