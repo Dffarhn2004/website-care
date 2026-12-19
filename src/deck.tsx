@@ -11,6 +11,7 @@ import { FiturTextual, FiturTools, FiturSchemaSemantic } from './slides/FiturDet
 import CareFlow from './slides/CareFlow'
 import ResearchGap from './slides/ResearchGap'
 import IndustryRouting from './slides/IndustryRouting'
+import Contributions from './slides/Contributions'
 import ReceiptFlow from './slides/ReceiptFlow'
 import RetryChain from './slides/RetryChain'
 import AgenticIntro from './slides/AgenticIntro'
@@ -144,7 +145,7 @@ export const DECK: Entry[] = [
   html(18),
   html(19),
   html(20),
-  html(21),
+  { ...comp(21, Contributions), title: 'Kontribusi utama penelitian', interactive: false, notes: 'Penelitian ini memiliki tiga kontribusi yang ditargetkan. Pertama, mengembangkan CARE untuk memilih model sebelum tugas dijalankan berdasarkan peluang keberhasilan terkalibrasi dan batas bawah bootstrap (LCB). Kedua, menyusun evaluasi yang adil dengan pemisahan data berdasarkan kelompok, label evaluator resmi, dan aturan pemulihan yang sama. Ketiga, menguji apakah CARE menghemat biaya per tugas berhasil (CPST) sambil memenuhi target keandalan empiris setelah pemulihan. Hasil positif maupun negatif akan dilaporkan. Kontribusi adalah integrasi dan pengujian metode, bukan penemuan algoritma kalibrasi atau bootstrap baru.' },
   comp(22, VideoSlide),
   html(23, 'Penutup'),
 ]
