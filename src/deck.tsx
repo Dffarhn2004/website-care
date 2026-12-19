@@ -122,12 +122,11 @@ export const DECK: Entry[] = [
   },
   {
     id: 'fitur-contoh',
-    title: 'Contoh baris dataset',
+    title: 'Transformasi satu tugas menjadi 39 fitur',
     kick: '3 · PENELITIAN · RINCIAN TEKNIS',
-    interactive: false,
+    interactive: true,
     comp: FiturContoh,
-    notes:
-      'Beginilah bentuk satu baris dataset. Lima soal asli, dan hanya beberapa kolom wakil yang ditampilkan. Perhatikan baris keempat: soal itu tidak punya alat, jadi kemiripan instruksi dan alat sengaja kosong, bukan nol, karena nol berarti tidak mirip sedangkan kosong berarti tidak ada yang dibandingkan. Kolom hasil Luna dan Astra baru terisi setelah soal dijalankan di fase eksekusi.',
+    notes: 'Satu tugas asli simple_python_0 dari BFCL V4 commit 6ea5797. Tab input memperlihatkan instruksi dan schema asli. Tab struktural memuat 34 nilai dari CSV Phase 1, dan tab semantik memuat dua vektor 384 dimensi serta tiga statistik dari feature_matrix.parquet. Karena hanya satu alat, mean dan max sama serta std nol. Nilai tampilan dibulatkan, nilai sumber disimpan. Label keberhasilan belum tersedia. Tidak ada ground truth pada input.',
   },
   html(14),
   html(15),
