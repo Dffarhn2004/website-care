@@ -93,6 +93,7 @@ export const DECK: Entry[] = [
     title: 'Fitur teks: instruksi dan deskripsi alat',
     kick: '3 · PENELITIAN · RINCIAN TEKNIS',
     comp: FiturTextual,
+    interactive: true,
     notes: 'Tiga belas kolom: sepuluh ciri instruksi dan tiga ukuran deskripsi alat. Bahasa dideteksi secara heuristik dan bersifat kategorikal. Token yang dihitung adalah token encoder E5, bukan tagihan token model kandidat. Nomor mengikuti urutan manifest dataset X yang tervalidasi.',
   },
   {
@@ -100,6 +101,7 @@ export const DECK: Entry[] = [
     title: 'Fitur alat: jumlah dan tipe parameter',
     kick: '3 · PENELITIAN · RINCIAN TEKNIS',
     comp: FiturTools,
+    interactive: true,
     notes: 'Dua belas kolom menggambarkan alat yang tersedia dan tipe parameter tingkat atas. Tidak ada informasi fungsi atau argumen jawaban referensi. Jumlah opsional, rata-rata parameter, dan rasio wajib merupakan alias turunan yang tidak disertakan untuk menghindari redundansi deterministik.',
   },
   {
@@ -107,6 +109,7 @@ export const DECK: Entry[] = [
     title: 'Fitur skema dan semantik',
     kick: '3 · PENELITIAN · RINCIAN TEKNIS',
     comp: FiturSchemaSemantic,
+    interactive: true,
     notes: 'Sembilan kolom skema dan lima kolom semantik. Model intfloat/multilingual-e5-small dipin pada revisi 0a1c1d9ee03224db176563ffcfbc3bbc38f35266; input panjang dipotong menjadi chunk tanpa membuang token. Dua vektor masing-masing berdimensi 384 dan tiga statistik cosine similarity. Pada empat tugas tanpa alat, tiga similarity bernilai NA. Fitur schema_composition_count dikeluarkan karena konstan. Ini adalah fitur pra-eksekusi, bukan bukti keberhasilan prediksi.',
   },
   {
