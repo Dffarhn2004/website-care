@@ -10,6 +10,8 @@ const ROWS: [string, boolean][] = [
 ]
 const LOOP = 18 // satu putaran = 18 langkah
 const STEP_MS = 800
+// Satu satuan = biaya satu panggilan Luna; Astra 100 satuan (rasio tarif resmi, ukuran tugas sama).
+const ASTRA = 100
 
 export default function ReceiptFlow() {
   const [t, setT] = useState(0)
@@ -25,8 +27,9 @@ export default function ReceiptFlow() {
   const shown = (i: number) => t >= i + 1
   const switched = (i: number) => t >= 9 + i
   const pintar = t >= 9
-  const coins = (i: number) => (!shown(i) ? 0 : switched(i) && ROWS[i][1] ? 1 : 4)
-  const total = ROWS.reduce((s, _, i) => s + coins(i), 0)
+  const biaya = (i: number) => (!shown(i) ? 0 : switched(i) && ROWS[i][1] ? 1 : ASTRA)
+  const total = ROWS.reduce((s, _, i) => s + biaya(i), 0)
+  const hemat = Math.round((1 - (4 * 1 + ASTRA) / (5 * ASTRA)) * 100)
 
   const pick = (p: 'astra' | 'pintar') => {
     setAuto(false)
@@ -60,21 +63,18 @@ export default function ReceiptFlow() {
             <T x={596} y={y + 22} w={70} size={19} weight={700} color={low ? 'var(--luna)' : 'var(--astra)'} style={{ textAlign: 'right', transition: 'color .3s' }}>
               {pintar && shown(i) ? (low ? 'Luna' : 'Astra') : ''}
             </T>
-            <div className="a" style={{ left: 680, top: y + 16, display: 'flex', gap: 4 }}>
-              {[0, 1, 2, 3].map((k) => (
-                <img key={k} src="/assets/icons/coin_3d.png" alt="" style={{ width: 34, height: 34, opacity: k < coins(i) ? 1 : 0.1, filter: k < coins(i) ? 'none' : 'grayscale(1)', transition: 'all .35s' }} />
-              ))}
-            </div>
+            <Box x={680} y={y + 27} w={Math.max(biaya(i) * 0.7, shown(i) ? 4 : 0)} h={16} style={{ background: low ? 'var(--luna)' : '#F2C55C', borderRadius: 4, transition: 'width .45s, background .3s' }} />
+            <T x={756} y={y + 20} w={60} size={24} weight={700} style={{ textAlign: 'right' }}>{biaya(i)}</T>
           </div>
         )
       })}
 
       <T x={136} y={y0 + 80 + 5 * rh + 20} w={300} size={30} weight={700}>Total</T>
       <T x={520} y={y0 + 80 + 5 * rh + 6} w={296} size={52} weight={700} color={pintar ? 'var(--ok)' : 'var(--astra)'} style={{ textAlign: 'right', fontFamily: 'Georgia, serif', transition: 'color .3s' }}>
-        {total} koin
+        {total}
       </T>
       <T x={136} y={y0 + 80 + 5 * rh + 84} w={680} size={20} color="var(--mute)" style={{ fontStyle: 'italic' }}>
-        Ilustrasi: 1 koin untuk Luna, 4 koin untuk Astra.
+        Satuan biaya: 1 = satu panggilan Luna, 100 = Astra (rasio tarif resmi).
       </T>
 
       {/* Sisi kanan */}
@@ -92,7 +92,7 @@ export default function ReceiptFlow() {
       <T x={940} y={300} w={560} size={54} weight={700} style={{ fontFamily: 'Georgia, serif', lineHeight: 1.1 }}>
         {pintar ? (
           <>
-            Hemat <span style={{ color: 'var(--ok)' }}>60%</span>, soal sulit tetap aman.
+            Hemat <span style={{ color: 'var(--ok)' }}>{hemat}%</span>, soal sulit tetap aman.
           </>
         ) : (
           <>

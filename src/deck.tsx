@@ -59,7 +59,7 @@ export const DECK: Entry[] = [
     ...comp(4, RetryChain),
     title: 'Selalu yang murah: dipanggil berkali-kali',
     notes:
-      'Lalu kenapa tidak selalu coba model murah dulu, dan naik kalau gagal? Karena satu tugas jadi dipanggil berkali-kali. Model murah gagal, dicoba lagi, gagal lagi, baru akhirnya naik ke model mahal. Biaya terkumpul dari setiap percobaan, dan pengguna menunggu setiap putarannya. Angka koin di sini hanya ilustrasi. Yang lebih buruk, kalau salahnya tampak valid, tidak ada yang mencoba ulang. Ini contoh nyata dari uji coba: model murah mengisi type dengan violent crime, padahal yang benar violent. Formatnya valid, tidak ada error, jadi tidak pernah naik ke Astra. Karena itu model yang tepat harus dipilih di awal.',
+      'Lalu kenapa tidak selalu coba model murah dulu, dan naik kalau gagal? Kalau model murah berhasil di percobaan pertama, itu memang sangat murah. Tetapi pada tugas yang ia gagal terus, biayanya justru sedikit di atas langsung ke model mahal, 103 berbanding 100 satuan, dan pengguna menunggu empat putaran. Lebih parah lagi, kalau salahnya tampak valid, tidak ada yang mencoba ulang. Contoh dari uji coba: model murah mengisi type dengan violent crime, padahal yang benar violent. Karena itu model yang tepat harus dipilih di awal.',
   },
   html(5),
   comp(6, CareFlow),
