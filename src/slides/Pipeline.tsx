@@ -8,8 +8,8 @@ const STEPS: Step[] = [
   { no: 1, judul: 'BFCL V4', angka: '4.696', ket: 'tugas mentah', detail: 'Benchmark BFCL V4 punya 19 kategori berskor, totalnya 4.696 tugas.' },
   { no: 2, judul: 'Pilih single-turn', angka: '3.641', ket: 'tugas terpakai', detail: 'Hanya pemanggilan fungsi satu giliran (13 kategori). Multi-turn, web search, dan memory dibuang: 1.055 tugas.' },
   { no: 3, judul: 'Gabung soal kembar', angka: '333', ket: 'kelompok soal kembar', detail: 'Audit kemiripan menemukan 333 kelompok soal kembar atau hampir kembar (1.874 tugas). Satu kelompok tidak pernah terbelah, supaya tidak muncul di latihan sekaligus di ujian.' },
-  { no: 4, judul: 'Jalankan 2 model', angka: '7.282', ket: 'baris data', detail: 'Setiap soal dijalankan ke Luna dan Astra: 3.641 × 2 baris, masing-masing dengan label lulus atau gagal.' },
-  { no: 5, judul: 'Hitung fitur', angka: '39', ket: 'kolom', detail: '34 fitur struktural dan 5 fitur semantik, semuanya dihitung sebelum soal dijalankan.' },
+  { no: 4, judul: 'Hitung fitur', angka: '39', ket: 'kolom X', detail: '34 fitur struktural dan 5 fitur semantik; dihitung sebelum eksekusi. Dataset X 3.641 × 39 telah lulus validasi Phase 1.' },
+  { no: 5, judul: 'Jalankan 2 model', angka: '7.282', ket: 'observasi (rencana)', detail: 'Fase berikutnya: setiap soal dijalankan ke Luna dan Astra, menghasilkan 3.641 × 2 observasi dengan label lulus atau gagal.' },
   { no: 6, judul: 'Bagi 60/20/20', angka: '60·20·20', ket: 'latih · kalibrasi · uji', detail: '2.185 / 729 / 727 tugas. Bagian uji disegel dan baru dibuka sekali di akhir.' },
 ]
 

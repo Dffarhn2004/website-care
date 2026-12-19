@@ -7,6 +7,7 @@ import CpstInteractive from './slides/CpstInteractive'
 import VideoSlide from './slides/VideoSlide'
 import FiturExtraction from './slides/FiturExtraction'
 import FiturContoh from './slides/FiturContoh'
+import { FiturTextual, FiturTools, FiturSchemaSemantic } from './slides/FiturDetail'
 import CareFlow from './slides/CareFlow'
 import ReceiptFlow from './slides/ReceiptFlow'
 import RetryChain from './slides/RetryChain'
@@ -75,7 +76,7 @@ export const DECK: Entry[] = [
     interactive: true,
     comp: Pipeline,
     notes:
-      'Beginilah perjalanan data dari BFCL mentah sampai menjadi dataset beku. Mulai dari 4.696 tugas di 19 kategori berskor. Saya hanya memakai pemanggilan fungsi satu giliran, jadi multi-turn, web search, dan memory dibuang, tersisa 3.641 tugas. Soal kembar atau hampir kembar dikelompokkan: ada 333 kelompok yang memuat 1.874 tugas, dan satu kelompok tidak pernah terbelah supaya tidak bocor antara data latih dan uji. Lalu kedua model mengerjakan semua soal sehingga ada 7.282 baris, dan untuk tiap soal dihitung 39 kolom fitur. Terakhir data dibagi 60, 20, 20 menurut kelompok, dan final test disegel. Klik tiap tahap untuk melihat rinciannya.',
+      'Beginilah perjalanan data dari BFCL mentah sampai menjadi dataset beku. Mulai dari 4.696 tugas di 19 kategori berskor. Saya hanya memakai pemanggilan fungsi satu giliran, jadi multi-turn, web search, dan memory dibuang, tersisa 3.641 tugas. Soal kembar atau hampir kembar dikelompokkan: ada 333 kelompok yang memuat 1.874 tugas, dan satu kelompok tidak pernah terbelah supaya tidak bocor antara data latih dan uji. Lalu tiap soal diubah menjadi 39 kolom fitur pra-eksekusi. Pada fase eksekusi, kedua model direncanakan mengerjakan semua soal sehingga terbentuk 7.282 observasi tugas-model. Pembagian 60, 20, 20 dilakukan menurut kelompok, dan final test disegel. Klik tiap tahap untuk melihat rinciannya.',
   },
   html(12),
   {
@@ -85,7 +86,28 @@ export const DECK: Entry[] = [
     interactive: false,
     comp: FiturExtraction,
     notes:
-      'Untuk setiap soal, saya mengubahnya menjadi satu baris angka. Ada dua jalur. Jalur struktural menghitung ciri yang terlihat langsung dengan aturan pasti: seberapa panjang permintaannya, berapa alat, berapa parameter, seberapa dalam skemanya. Jalur semantik memakai model embedding E5 untuk membaca makna, terutama seberapa cocok permintaan dengan alat yang tersedia. Keduanya digabung per ID tugas. Semuanya dihitung sebelum soal dijalankan, tanpa label kategori. Kalau ditanya jumlahnya: 39 kolom, tapi banyak yang mengukur hal yang sama dengan cara berbeda, misalnya panjang dalam karakter, kata, dan token. Rincian: 35 kolom struktural didefinisikan, satu yang konstan dibuang jadi 34; semantik terdiri dari dua vektor 384 dimensi dan tiga angka kemiripan, sehingga totalnya sekitar 805 angka per tugas. ID tugas, kategori, nama berkas, dan ID kelompok bukan fitur.',
+      'Untuk setiap soal, saya mengubahnya menjadi satu baris angka. Ada dua jalur. Jalur struktural menghitung ciri yang terlihat langsung dengan aturan pasti: seberapa panjang permintaannya, berapa alat, berapa parameter, seberapa dalam skemanya. Jalur semantik memakai model embedding E5 untuk membaca makna, terutama seberapa cocok permintaan dengan alat yang tersedia. Keduanya digabung per ID tugas. Semuanya dihitung sebelum soal dijalankan, tanpa label kategori. Kalau ditanya jumlahnya: 39 kolom, tapi banyak yang mengukur hal yang sama dengan cara berbeda, misalnya panjang dalam karakter, kata, dan token. Rincian: 35 kolom struktural didefinisikan; schema_composition_count konstan dan dikeluarkan sehingga tersisa 34 (33 numerik dan satu kategori bahasa). Semantik terdiri dari dua vektor 384 dimensi dan tiga angka kemiripan. Ini 39 kolom, bukan 39 dimensi numerik; setelah membentangkan vektor terdapat 805 komponen termasuk satu kategori bahasa, sebelum encoding kategori. ID tugas, kategori, nama berkas, dan ID kelompok bukan fitur.',
+  },
+  {
+    id: 'fitur-teks',
+    title: 'Fitur teks: instruksi dan deskripsi alat',
+    kick: '3 · PENELITIAN · RINCIAN TEKNIS',
+    comp: FiturTextual,
+    notes: 'Tiga belas kolom: sepuluh ciri instruksi dan tiga ukuran deskripsi alat. Bahasa dideteksi secara heuristik dan bersifat kategorikal. Token yang dihitung adalah token encoder E5, bukan tagihan token model kandidat. Nomor mengikuti urutan manifest dataset X yang tervalidasi.',
+  },
+  {
+    id: 'fitur-alat',
+    title: 'Fitur alat: jumlah dan tipe parameter',
+    kick: '3 · PENELITIAN · RINCIAN TEKNIS',
+    comp: FiturTools,
+    notes: 'Dua belas kolom menggambarkan alat yang tersedia dan tipe parameter tingkat atas. Tidak ada informasi fungsi atau argumen jawaban referensi. Jumlah opsional, rata-rata parameter, dan rasio wajib merupakan alias turunan yang tidak disertakan untuk menghindari redundansi deterministik.',
+  },
+  {
+    id: 'fitur-skema-semantik',
+    title: 'Fitur skema dan semantik',
+    kick: '3 · PENELITIAN · RINCIAN TEKNIS',
+    comp: FiturSchemaSemantic,
+    notes: 'Sembilan kolom skema dan lima kolom semantik. Model intfloat/multilingual-e5-small dipin pada revisi 0a1c1d9ee03224db176563ffcfbc3bbc38f35266; input panjang dipotong menjadi chunk tanpa membuang token. Dua vektor masing-masing berdimensi 384 dan tiga statistik cosine similarity. Pada empat tugas tanpa alat, tiga similarity bernilai NA. Fitur schema_composition_count dikeluarkan karena konstan. Ini adalah fitur pra-eksekusi, bukan bukti keberhasilan prediksi.',
   },
   {
     id: 'fitur-contoh',
