@@ -66,14 +66,10 @@ export default function RetryChain() {
         <Stat label="pengguna menunggu" v={`${n} putaran`} warn={n > 1} />
       </Box>
 
-      <Box x={96} y={656} w={1408} h={100} style={{ fontSize: 28, lineHeight: 1.5 }}>
-        <b>Tidak lebih hemat,</b> dan pengguna menunggu empat putaran.<br />
-        Lebih parah: kalau jawaban salah <b>tampak valid</b>, tidak ada yang mencoba ulang.
-      </Box>
-      <T x={96} y={776} w={1100} size={34} style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic' }}>
+      <T x={96} y={712} w={1100} size={38} style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic' }}>
         Jadi model yang tepat harus dipilih di awal.
       </T>
-      <button onClick={() => { setAuto((a) => !a); if (!auto) setT(0) }} className="pill" style={{ position: 'absolute', left: 1330, top: 780, fontSize: 20, cursor: 'pointer' }}>
+      <button onClick={() => { setAuto((a) => !a); if (!auto) setT(0) }} className="pill" style={{ position: 'absolute', left: 1330, top: 718, fontSize: 20, cursor: 'pointer' }}>
         {auto ? '⏸ Jeda' : '▶ Putar'}
       </button>
       <T x={96} y={846} w={1200} size={19} color="var(--mute)" style={{ fontStyle: 'italic' }}>

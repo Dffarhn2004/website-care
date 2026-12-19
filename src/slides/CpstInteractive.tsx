@@ -9,7 +9,6 @@ export default function CpstInteractive() {
   const a: P = { nama: 'Kebijakan A', biaya: 100, ok: 80, col: 'var(--ink)' }
   const b: P = { nama: 'Kebijakan B', biaya: 110, ok: 90, col: 'var(--ok)' }
   const cp = (p: P) => p.biaya / p.ok
-  const verdict = 'Kebijakan B lebih mahal totalnya, tetapi lebih murah per tugas berhasil.'
 
   const base = 392
   const sc = 0.9
@@ -60,10 +59,7 @@ export default function CpstInteractive() {
       </T>
       {col(a, 800, false)}
       {col(b, 1150, true)}
-      <T x={96} y={500} w={620} size={27} weight={600} color="var(--ink)" style={{ lineHeight: 1.3 }}>
-        {verdict} <i style={{ fontWeight: 400, color: 'var(--mute)', fontSize: 20 }}>(contoh angka)</i>
-      </T>
-
+      <T x={800} y={484} w={680} size={20} color="var(--mute)" style={{ fontStyle: 'italic' }}>contoh angka</T>
       <Box x={96} y={626} w={1408} h={2} style={{ background: 'var(--line)' }} />
       <T x={96} y={644} w={300} size={24} weight={700}>
         Pembanding

@@ -70,21 +70,15 @@ export default function AgenticIntro() {
         )
       })}
 
-      <Box x={96} y={640} w={1408} h={100} style={{ background: '#fff', borderRadius: 20, boxShadow: '0 10px 30px rgba(15,27,51,.12), 0 2px 5px rgba(15,27,51,.06)', display: 'flex', alignItems: 'center', padding: '0 32px', fontSize: 26, lineHeight: 1.38 }}>
+      <Box x={96} y={660} w={1408} h={100} style={{ background: '#fff', borderRadius: 20, boxShadow: '0 10px 30px rgba(15,27,51,.12), 0 2px 5px rgba(15,27,51,.06)', display: 'flex', alignItems: 'center', padding: '0 32px', fontSize: 26, lineHeight: 1.38 }}>
         <span>
           <b>LLM biasa menjawab.</b> <b style={{ color: 'var(--astra)' }}>Agentik bertindak:</b> memilih langkah, memakai alat, melihat hasilnya, lalu memutuskan langkah berikutnya sampai tujuan tercapai.
         </span>
       </Box>
 
-      <T x={96} y={766} w={1200} size={32} style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic' }}>
-        Biasanya tiap langkah satu panggilan AI, dan tiap panggilan ada tagihannya.
-      </T>
-      <button onClick={() => { setAuto((v) => !v); if (!auto) setT(0) }} className="pill" style={{ position: 'absolute', left: 1330, top: 770, fontSize: 20, cursor: 'pointer' }}>
+      <button onClick={() => { setAuto((v) => !v); if (!auto) setT(0) }} className="pill" style={{ position: 'absolute', left: 1330, top: 790, fontSize: 20, cursor: 'pointer' }}>
         {auto ? '⏸ Jeda' : '▶ Putar'}
       </button>
-      <T x={96} y={846} w={1200} size={19} color="var(--mute)" style={{ fontStyle: 'italic' }}>
-        Ilustrasi alur agen; langkah dan nama fungsi hanyalah contoh.
-      </T>
     </div>
   )
 }
