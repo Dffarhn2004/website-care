@@ -9,6 +9,7 @@ import FiturExtraction from './slides/FiturExtraction'
 import FiturContoh from './slides/FiturContoh'
 import { FiturTextual, FiturTools, FiturSchemaSemantic } from './slides/FiturDetail'
 import CareFlow from './slides/CareFlow'
+import ResearchGap from './slides/ResearchGap'
 import ReceiptFlow from './slides/ReceiptFlow'
 import RetryChain from './slides/RetryChain'
 import AgenticIntro from './slides/AgenticIntro'
@@ -63,6 +64,13 @@ export const DECK: Entry[] = [
       'Lalu kenapa tidak selalu coba model murah dulu, dan naik kalau gagal? Kalau model murah berhasil di percobaan pertama, itu memang sangat murah. Tetapi pada tugas yang ia gagal terus, biayanya justru sedikit di atas langsung ke model mahal, 103 berbanding 100 satuan, dan pengguna menunggu empat putaran. Lebih parah lagi, kalau salahnya tampak valid, tidak ada yang mencoba ulang. Contoh dari uji coba: model murah mengisi type dengan violent crime, padahal yang benar violent. Karena itu model yang tepat harus dipilih di awal.',
   },
   html(5),
+  {
+    id: 'research-gap',
+    title: 'Di mana posisi CARE?',
+    kick: '1 · MASALAH · TINJAUAN PUSTAKA',
+    comp: ResearchGap,
+    notes: 'Penelitian sebelumnya sudah banyak membahas penghematan biaya. FrugalGPT (Chen et al., arXiv 2023) menggunakan cascade; RouteLLM (Ong et al., arXiv 2024, ICLR 2025) belajar preferensi; AutoMix (Aggarwal et al., NeurIPS 2024) memakai self-verification dan POMDP. CP-Router (Su et al., 2025) memberi jaminan coverage konformal pada routing LLM/LRM, sedangkan UCCI (Kotte, 2026) mengalibrasi ketidakpastian token untuk cascade dengan kendala akurasi. Switchcraft (Agarwal et al., preprint 2026) paling dekat: sudah memprediksi keberhasilan pemanggilan alat dan memilih model murah dengan threshold probabilitas. Appendix P menyebut kalibrasi untuk fallback berbasis risiko sebagai arah penelitian. CARE tidak mengklaim sebagai router function calling pertama atau metode kalibrasi baru. Yang diuji adalah kontribusi kalibrasi dan bootstrap LCB pada kelayakan sebelum eksekusi, kemudian final reliability dan CPST setelah pemulihan yang sama. LCB adalah batas bawah empiris, bukan jaminan konformal. Keenam nama paper dapat diklik untuk membuka sumber. Tahun FrugalGPT dan RouteLLM mengikuti tahun preprint. Switchcraft dan UCCI merupakan preprint. Perbandingan ini belum membuktikan keunggulan CARE atau menyatakan tinjauan sistematis.',
+  },
   comp(6, CareFlow),
   html(7),
   comp(8, LcbInteractive),
