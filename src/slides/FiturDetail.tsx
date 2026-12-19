@@ -310,12 +310,11 @@ function FeaturePanel({ group, x, technical }: { group: Group; x: number; techni
       </div>
       <div style={{ padding: '12px 22px 0', flex: 1 }}>
         {group.rows.map(([n, label, key], i) => (
-          <div key={key} title={key} style={{ display: 'flex', alignItems: technical ? 'flex-start' : 'center', minHeight: 60, height: technical ? 68 : 61, gap: 12, padding: technical ? '7px 0' : '9px 0', borderTop: i ? '1px solid var(--line)' : 'none' }}>
-            <span aria-hidden="true" style={{ flex: '0 0 8px', width: 8, height: 8, borderRadius: '50%', background: accent, marginTop: technical ? 8 : 0 }} />
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: technical ? 22 : 27, fontWeight: 600, lineHeight: 1.18 }}>{label}</div>
-              {technical && <div className="mono" style={{ fontSize: 15, color: 'var(--ink2)', marginTop: 3, lineHeight: 1.16, overflowWrap: 'anywhere' }}>{String(n).padStart(2, '0')} · {key}</div>}
-            </div>
+          <div key={key} title={technical ? label : key} style={{ display: 'flex', alignItems: 'center', height: 60, gap: 12, padding: '5px 0', borderTop: i ? '1px solid var(--line)' : 'none' }}>
+            {technical
+              ? <span aria-hidden="true" style={{ flex: '0 0 26px', fontSize: 17, fontWeight: 700, color: accent }}>{String(n).padStart(2, '0')}</span>
+              : <span aria-hidden="true" style={{ flex: '0 0 8px', width: 8, height: 8, borderRadius: '50%', background: accent }} />}
+            <div className={technical ? 'mono' : undefined} style={{ minWidth: 0, flex: 1, fontSize: technical ? 18 : 26, fontWeight: technical ? 400 : 600, color: technical ? 'var(--ink2)' : 'var(--ink)', lineHeight: 1.15, overflowWrap: 'anywhere' }}>{technical ? key : label}</div>
           </div>
         ))}
       </div>
@@ -336,7 +335,7 @@ function FeatureDetail({ part }: { part: number }) {
         {page.count} dari 39 fitur
       </Box>
       <button type="button" aria-pressed={technical} onClick={() => setTechnical(v => !v)} onKeyDown={e => { if (e.key === ' ') e.stopPropagation() }} className="a" style={{ left: 1240, top: 156, width: 264, height: 44, border: '2px solid var(--line)', borderRadius: 24, background: technical ? '#DDE8FF' : '#fff', color: 'var(--ink2)', fontSize: 19, fontWeight: 600, cursor: 'pointer' }}>
-        {technical ? 'Sembunyikan nama kolom' : 'Lihat nama kolom'}
+        {technical ? 'Lihat nama fitur' : 'Lihat nama kolom'}
       </button>
       {page.groups.map((group, i) => <FeaturePanel key={group.tag} x={96 + i * 480} group={group} technical={technical} />)}
       <Box x={96} y={758} w={1408} h={70} style={{ background: 'var(--soft)', borderRadius: 16, display: 'flex', alignItems: 'center', gap: 18, padding: '0 24px', color: 'var(--ink2)', fontSize: 22, lineHeight: 1.25 }}>
