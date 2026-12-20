@@ -90,12 +90,12 @@ export const DECK: Entry[] = [
   html(11),
   {
     id: 'alur-data',
-    title: 'Dari BFCL mentah ke dataset beku',
+    title: 'Alur persiapan dataset',
     kick: '3 · PENELITIAN · RINCIAN TEKNIS',
     interactive: true,
     comp: Pipeline,
     notes:
-      'Beginilah perjalanan data dari BFCL mentah sampai menjadi dataset beku. Mulai dari 4.696 tugas di 19 kategori berskor. Saya hanya memakai pemanggilan fungsi satu giliran, jadi multi-turn, web search, dan memory dibuang, tersisa 3.641 tugas. Soal kembar atau hampir kembar dikelompokkan: ada 333 kelompok yang memuat 1.874 tugas, dan satu kelompok tidak pernah terbelah supaya tidak bocor antara data latih dan uji. Lalu tiap soal diubah menjadi 39 kolom fitur pra-eksekusi. Pada fase eksekusi, kedua model direncanakan mengerjakan semua soal sehingga terbentuk 7.282 observasi tugas-model. Pembagian 60, 20, 20 dilakukan menurut kelompok, dan final test disegel. Klik tiap tahap untuk melihat rinciannya.',
+      'Dari 4.696 tugas BFCL V4, seleksi single-turn menghasilkan 3.641 tugas. Pembagian berbasis kelompok menggunakan rasio 60:20:20. Setiap tugas direpresentasikan oleh 39 kolom fitur pra-eksekusi (X), dan direncanakan dijalankan pada dua model untuk menghasilkan 7.282 observasi tugas-model (Y). Klik pencegahan data leakage untuk rincian: 333 kelompok mencakup 1.874 tugas; 1.767 tugas berdiri sendiri. Pengelompokan tidak menghapus tugas. Diagram ini menunjukkan hubungan konseptual, bukan urutan eksekusi teknis. Final test disegel.',
   },
   html(12),
   {
