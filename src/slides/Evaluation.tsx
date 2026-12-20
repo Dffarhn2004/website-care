@@ -56,9 +56,9 @@ export function EvaluationBaselines(){
  <Box x={804} y={220} w={700} h={430} style={{border:'1px solid #D5DDEB',borderRadius:18,padding:'24px 30px',boxSizing:'border-box'}}>
  <div style={{fontSize:28,fontWeight:700}}>Contoh perbandingan CPST</div>
  <div style={{fontSize:20,color:'var(--mute)',marginTop:8}}>Ilustrasi: masing-masing 100 tugas</div>
- <div style={{display:'grid',gridTemplateColumns:'1.3fr 1fr 1fr',gap:12,marginTop:24,fontSize:24}}>
- {['Metrik','Strategi A','Strategi B','Total biaya','100','110','Berhasil','80','90','Keandalan','80%','90%','CPST','1,25','1,22'].map((v,i)=><div key={i} style={{padding:'8px 0',borderBottom:'1px solid #D5DDEB',fontWeight:i<3||i>=12?700:400,color:i===14?'#16865B':'var(--ink)'}}>{v}</div>)}
- </div><div style={{fontSize:20,marginTop:14}}>B lebih efisien per tugas berhasil, meski biaya total lebih tinggi.</div>
+ <div style={{display:'grid',gridTemplateColumns:'1.3fr 1fr 1fr',columnGap:12,rowGap:0,marginTop:16,fontSize:23,lineHeight:1.2}}>
+ {['Metrik','Strategi A','Strategi B','Total biaya','100','110','Berhasil','80','90','Keandalan','80%','90%','CPST','1,25','1,22'].map((v,i)=><div key={i} style={{padding:'6px 0',borderBottom:'1px solid #D5DDEB',fontWeight:i<3||i>=12?700:400,color:i===14?'#16865B':'var(--ink)'}}>{v}</div>)}
+ </div><div style={{fontSize:20,lineHeight:1.3,marginTop:12}}>B lebih efisien per tugas berhasil, meski biaya total lebih tinggi.</div>
  </Box>
  <Box x={96} y={680} w={1408} h={132} style={{background:'#EDF2FF',borderRadius:16,padding:'18px 26px',boxSizing:'border-box'}}>
  <div style={{fontSize:26,fontWeight:700,color:'#2F62D8'}}>Syarat klaim hemat: CPST lebih rendah dan target keandalan terpenuhi.</div>
