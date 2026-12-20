@@ -3,7 +3,7 @@ import raw from './generated/slides.json'
 import UsersScale from './slides/UsersScale'
 import Pipeline from './slides/Pipeline'
 import LcbInteractive from './slides/LcbInteractive'
-import CpstInteractive from './slides/CpstInteractive'
+import { EvaluationMetrics, EvaluationBaselines } from './slides/Evaluation'
 import VideoSlide from './slides/VideoSlide'
 import FiturExtraction from './slides/FiturExtraction'
 import FiturContoh from './slides/FiturContoh'
@@ -141,8 +141,8 @@ export const DECK: Entry[] = [
   },
   { ...comp(14, DatasetPhases), title: 'Pembagian data dan tahapan eksperimen', interactive: false, notes: 'Training 2.185 tugas: melatih estimator, validasi silang kelompok dan pemilihan hyperparameter. Calibration 729 tugas: melatih kalibrator dari prediksi estimator dan label aktual, menghitung LCB dan memilih konfigurasi lambda, alpha, K. Bootstrap mengambil sampel ulang training dan calibration secara terpisah, melatih ulang estimator dan kalibrator. Final test 727 tugas: menggunakan seluruh komponen beku untuk prediksi, kalibrasi, LCB, routing dan evaluasi biaya serta keandalan. Label final test disegel sampai artefak dibekukan. Tidak ada pelatihan ulang atau penyetelan pada final test.' },
   html(15),
-  { ...comp(16, CpstInteractive), interactive: false },
-  html(17),
+  { ...comp(16, EvaluationMetrics), title: 'Metrik keberhasilan CARE', interactive: false, notes: 'CPST adalah seluruh biaya termasuk gagal dan pemulihan dibagi jumlah tugas berhasil. R adalah proporsi keberhasilan akhir. Log loss dan Brier mengukur kualitas probabilitas, lebih kecil lebih baik. Total biaya setara tarif API dan latency mean, median, p90, p95 adalah pendukung. H1a log loss dan Brier; H1b, H2a, H2b CPST dengan kendala keandalan; H2c kurva keandalan-biaya.' },
+  { ...comp(17, EvaluationBaselines), title: 'Strategi pembanding dan kriteria keberhasilan', interactive: false, notes: 'Bandingkan pada tugas dan aturan pemulihan yang sama. Always-Efficient dan Always-Frontier selalu memilih satu model; Best Static Feasible dipilih pada calibration; Random Mix adalah pembanding campuran; Category Lookup menggunakan kategori; router estimasi titik adalah ablation tanpa LCB, bukan reproduksi RouteLLM. Oracle retrospektif hanya acuan. Contoh A dan B masing-masing 100 tugas, biaya 100 dan 110 satuan, berhasil 80 dan 90; CPST 1,25 dan 1,22. Klaim hemat mensyaratkan R CARE memenuhi tau_rel = R_ref - delta yang ditetapkan pada calibration, serta perbandingan CPST sesuai hipotesis. Target absolut 0,90 dilaporkan sebagai acuan. Hasil negatif tetap dilaporkan.' },
   html(18),
   html(19),
   html(20),
