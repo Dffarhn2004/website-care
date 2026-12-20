@@ -76,11 +76,11 @@ export const DECK: Entry[] = [
   },
   {
     id: 'industry-routing',
-    title: 'Pemanfaatan multi-model di industri',
+    title: 'Peluang dan tantangan model routing',
     kick: '1 · MASALAH · PERSPEKTIF INDUSTRI',
     comp: IndustryRouting,
     interactive: true,
-    notes: 'Cursor hanya contoh relevansi industri; detail algoritma internal tidak dibahas. Fusion 9Router menjalankan panel model paralel dan judge untuk sintesis pada jalur normal. Jika hanya satu model berhasil, judge dapat dilewati. n+1 adalah jumlah panggilan ilustratif, bukan rasio biaya token. CARE memilih satu model awal dan dapat melakukan pemulihan; biaya embedding dan router tetap perlu diperhitungkan. Kedua produk bukan baseline eksperimen.',
+    notes: 'Mulai dari Cursor: pemilihan model otomatis untuk coding menunjukkan relevansi komersial produk AI coding. Nilai akuisisi 60 miliar dolar adalah nilai perusahaan, bukan nilai routing tersendiri. Mekanisme internal routing tidak sepenuhnya terbuka. Beralih ke 9Router sebagai contoh implementasi terbuka: Fusion menjalankan n model paralel dan satu judge pada jalur normal; judge dapat dilewati jika hanya satu model berhasil. Jumlah panggilan bukan rasio biaya token. CARE meneliti pemilihan satu model awal berdasarkan biaya dan keandalan; pemulihan tetap dimungkinkan. Kedua produk bukan baseline eksperimen.',
   },
   comp(6, CareFlow),
   html(7),
