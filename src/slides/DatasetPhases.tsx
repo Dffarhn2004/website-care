@@ -1,7 +1,7 @@
 import { Box, Kick, Title, T } from '../ui'
 
 const phases = [
-  {name:'Training', count:'2.185', color:'#2F62D8', bg:'#EDF2FF', steps:['Melatih estimator','Validasi silang per kelompok','Memilih estimator dan hyperparameter'], output:'Estimator terlatih'},
+  {name:'Training', count:'2.185', color:'#2F62D8', bg:'#EDF2FF', steps:['Melatih estimator','Validasi silang per kelompok','Seleksi dan tuning estimator'], output:'Estimator terlatih'},
   {name:'Calibration', count:'729', color:'#A86C00', bg:'#FFF5DB', steps:['Melatih kalibrator','Menghitung LCB','Menentukan konfigurasi (λ, α, K)'], output:'Konfigurasi CARE'},
   {name:'Final Test', count:'727', color:'#C54A36', bg:'#FCEDE8', steps:['Prediksi, kalibrasi dan LCB','Pemilihan model','Evaluasi biaya dan keandalan'], output:'Hasil penelitian'},
 ]
@@ -17,10 +17,10 @@ export default function DatasetPhases() {
     {phases.map((p,i)=>
       <Box key={p.name} x={96+i*478} y={294} w={452} h={392} style={{background:p.bg,borderTop:'7px solid '+p.color,borderRadius:20,padding:'24px 30px',boxSizing:'border-box'}}>
         <div style={{fontSize:31,fontWeight:700,color:p.color}}>{p.name}</div>
-        <div style={{fontFamily:'Georgia, serif',fontSize:64,fontWeight:700,marginTop:6}}>{p.count} <span style={{fontFamily:'inherit',fontSize:24,fontWeight:400}}>tugas</span></div>
-        <div style={{borderTop:'2px solid '+p.color+'33',margin:'17px 0 14px'}}/>
-        <div style={{display:'grid',gap:10,fontSize:24,lineHeight:1.25}}>{p.steps.map(t=><div key={t}>{t}</div>)}</div>
-        <div style={{position:'absolute',bottom:22,left:30,right:30,borderTop:'1px solid '+p.color+'44',paddingTop:12}}>
+        <div style={{fontFamily:'Georgia, serif',fontSize:60,fontWeight:700,marginTop:6}}>{p.count} <span style={{fontFamily:'inherit',fontSize:24,fontWeight:400}}>tugas</span></div>
+        <div style={{borderTop:'2px solid '+p.color+'33',margin:'12px 0 12px'}}/>
+        <div style={{display:'grid',gap:9,fontSize:23,lineHeight:1.25}}>{p.steps.map(t=><div key={t}>{t}</div>)}</div>
+        <div style={{position:'absolute',bottom:18,left:30,right:30,borderTop:'1px solid '+p.color+'44',paddingTop:12}}>
           <div style={{fontSize:18,color:'var(--ink2)'}}>Output</div>
           <div style={{fontSize:25,fontWeight:700,color:p.color}}>{p.output}</div>
         </div>
