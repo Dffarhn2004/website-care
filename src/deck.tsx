@@ -57,7 +57,7 @@ export const DECK: Entry[] = [
     interactive: true,
     comp: UsersScale,
     notes:
-      'Satu orang yang memakai model frontier untuk semua tugasnya hanya menghabiskan sekitar satu dolar sehari, hampir tidak terasa. Tetapi ketika pemakainya seribu orang, angkanya menjadi sekitar seribu seratus dolar per hari, dan selisihnya dengan model ringan sekitar tiga puluh tiga ribu dolar per bulan. Asumsinya seratus tugas per orang per hari; silakan geser jumlah pengguna dan tugas untuk melihat bagaimana angkanya berubah. Ini kasus terburuk dan hanya ilustrasi, bukan hasil penelitian. Karena itu memilih model per tugas menjadi penting ketika skalanya besar.',
+      'Mulai dari satu pengguna: Astra sekitar Rp18.000 per hari dan Luna Rp180. Ketika pengguna menjadi seribu, selisihnya sekitar Rp534,6 juta per bulan. Kurs ilustratif Rp16.000 per USD, bukan kurs aktual. Asumsinya seratus tugas per orang per hari; silakan geser jumlah pengguna dan tugas untuk melihat bagaimana angkanya berubah. Ini kasus terburuk dan hanya ilustrasi, bukan hasil penelitian. Karena itu memilih model per tugas menjadi penting ketika skalanya besar.',
   },
   comp(3, ReceiptFlow),
   {
