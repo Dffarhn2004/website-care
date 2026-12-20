@@ -62,7 +62,7 @@ export const DECK: Entry[] = [
   comp(3, ReceiptFlow),
   {
     ...comp(4, RetryChain),
-    title: 'Model murah belum tentu murah hingga tugas selesai',
+    title: 'Model murah, belum tentu hemat.',
     notes:
       'Model murah sangat ekonomis jika langsung berhasil. Namun, kegagalan yang terdeteksi dapat memicu pengulangan atau eskalasi, menambah biaya dan waktu. Gunakan slider untuk menunjukkan beberapa skenario, bukan rata-rata biaya. Ini ilustrasi strategi retry umum, bukan protokol CARE: keluaran tidak valid pada CARE langsung dieskalasi sekali; retry infrastruktur berbeda. Biaya 1 dan 100 adalah asumsi ilustratif per panggilan. Jika keluaran salah tetapi lolos validasi struktural, eskalasi mungkin tidak terpicu. Karena itu biaya per panggilan saja tidak cukup; evaluasi juga keandalan dan CPST. Jangan menyimpulkan Astra selalu lebih andal.',
   },

@@ -11,7 +11,7 @@ export default function RetryChain(){
  const gap=24, w=(1408-gap*(steps.length-1))/steps.length
  return <div className="s">
  <Kick>1 · MASALAH · BIAYA EKSEKUSI</Kick>
- <Title>Model murah belum tentu <em>murah hingga tugas selesai</em></Title>
+ <Title>Model murah, <em>belum tentu hemat.</em></Title>
  <Box x={96} y={185} w={1408} h={65} style={{background:'var(--soft)',borderRadius:14,padding:'15px 24px',boxSizing:'border-box',fontSize:25}}><strong>Satu tugas pengguna</strong> · coba model murah, ulangi jika gagal terdeteksi</Box>
  {steps.map((s,i)=><Box key={i} x={96+i*(w+gap)} y={280} w={w} h={170} style={{background:s.name==='Luna'?'#EEF4FF':'#FFF6DA',border:'2px solid '+(s.name==='Luna'?'#93B1E9':'#D6A64F'),borderRadius:14,padding:'16px 12px',boxSizing:'border-box',textAlign:'center'}}>
  <div style={{fontSize:18,color:'var(--mute)'}}>Percobaan {i+1}</div><div style={{fontSize:30,fontWeight:700,color:s.name==='Luna'?'var(--luna)':'var(--astra)',marginTop:8}}>{s.name}</div><div style={{fontSize:24,fontWeight:700,color:s.ok?'var(--ok)':'var(--bad)',marginTop:8}}>{s.ok?'✓ Berhasil':'✗ Gagal'}</div><div style={{fontSize:22,marginTop:8}}>+{s.cost} biaya</div>
