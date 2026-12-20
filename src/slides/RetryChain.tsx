@@ -1,89 +1,34 @@
-import { useEffect, useState } from 'react'
-import { Box, Kick, T, Title } from '../ui'
+import { useState } from 'react'
+import { Box, Kick, Title } from '../ui'
 
-// Satu satuan = biaya satu panggilan Luna; Astra 100 satuan (rasio tarif resmi).
-const STEPS = [
-  { who: 'Luna', ok: false, cost: 1, note: 'gagal' },
-  { who: 'Luna', ok: false, cost: 1, note: 'gagal lagi' },
-  { who: 'Luna', ok: false, cost: 1, note: 'gagal lagi' },
-  { who: 'Astra', ok: true, cost: 100, note: 'berhasil' },
-]
-const LOOP = 10
-
-export default function RetryChain() {
-  const [t, setT] = useState(0)
-  const [auto, setAuto] = useState(true)
-  useEffect(() => {
-    if (!auto) return
-    const id = setInterval(() => setT((v) => (v + 1) % LOOP), 1000)
-    return () => clearInterval(id)
-  }, [auto])
-
-  const n = Math.min(t, 4)
-  const biaya = STEPS.slice(0, n).reduce((s, x) => s + x.cost, 0)
-  const selesai = n === 4
-
-  const cw = 320
-  const gap = 40
-  return (
-    <div className="s">
-      <Kick>1 · MASALAH</Kick>
-      <Title>
-        Selalu yang murah: <em>dipanggil berkali-kali</em>
-      </Title>
-
-      <Box x={96} y={194} w={1408} h={64} style={{ background: 'var(--soft)', borderRadius: 16, display: 'flex', alignItems: 'center', padding: '0 28px', fontSize: 26 }}>
-        <span style={{ color: 'var(--mute)', marginRight: 16 }}>Satu tugas:</span>
-        <b>Pesan tiket + hotel (4 fungsi)</b>
-        <span style={{ marginLeft: 'auto', color: 'var(--ink2)', fontSize: 22 }}>strategi: coba model murah dulu, naik kalau gagal</span>
-      </Box>
-
-      {STEPS.map((s, i) => {
-        const x = 96 + i * (cw + gap)
-        const on = n > i
-        const luna = s.who === 'Luna'
-        return (
-          <div key={i}>
-            {i > 0 && (
-              <T x={x - gap} y={372} w={gap} size={34} color={on ? 'var(--ink2)' : '#D5DAE5'} style={{ textAlign: 'center', transition: 'color .3s' }}>→</T>
-            )}
-            <Box x={x} y={288} w={cw} h={206} style={{ borderRadius: 20, background: on ? (luna ? '#EEF4FF' : '#FFF6DA') : '#F7F8FB', border: `3px solid ${on ? (luna ? '#8DB3F2' : '#F2C55C') : 'transparent'}`, padding: '16px 22px', opacity: on ? 1 : 0.35, transition: 'all .35s' }}>
-              <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: '.1em', color: 'var(--mute)' }}>PERCOBAAN {i + 1}</div>
-              <div style={{ fontSize: 32, fontWeight: 700, fontFamily: 'Georgia, serif', color: luna ? 'var(--luna)' : 'var(--astra)', marginTop: 2 }}>{s.who}</div>
-              <div style={{ fontSize: 28, fontWeight: 700, marginTop: 6, color: s.ok ? 'var(--ok)' : 'var(--bad)' }}>
-                {s.ok ? '✓' : '✗'} {s.note}
-              </div>
-              <div style={{ marginTop: 12, fontSize: 24, color: 'var(--ink2)' }}>biaya <b style={{ color: 'var(--ink)' }}>{s.cost}</b></div>
-            </Box>
-          </div>
-        )
-      })}
-
-      <Box x={96} y={524} w={1408} h={100} style={{ background: '#fff', borderRadius: 20, boxShadow: '0 10px 30px rgba(15,27,51,.12), 0 2px 5px rgba(15,27,51,.06)', display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
-        <Stat label="panggilan" v={`${n}×`} warn={n > 1} />
-        <Stat label="biaya terkumpul" v={`${biaya}`} warn={selesai} />
-        <Stat label="bila langsung ke Astra" v="100" />
-        <Stat label="pengguna menunggu" v={`${n} putaran`} warn={n > 1} />
-      </Box>
-
-      <T x={96} y={712} w={1100} size={38} style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic' }}>
-        Jadi model yang tepat harus dipilih di awal.
-      </T>
-      <button onClick={() => { setAuto((a) => !a); if (!auto) setT(0) }} className="pill" style={{ position: 'absolute', left: 1330, top: 718, fontSize: 20, cursor: 'pointer' }}>
-        {auto ? '⏸ Jeda' : '▶ Putar'}
-      </button>
-      <T x={96} y={846} w={1200} size={19} color="var(--mute)" style={{ fontStyle: 'italic' }}>
-        Ilustrasi urutan percobaan. Satuan biaya: 1 = satu panggilan Luna, 100 = Astra (rasio tarif resmi).
-      </T>
-    </div>
-  )
-}
-
-function Stat({ label, v, warn }: { label: string; v: string; warn?: boolean }) {
-  return (
-    <div style={{ textAlign: 'center' }}>
-      <div style={{ fontSize: 20, color: 'var(--mute)' }}>{label}</div>
-      <div style={{ fontSize: 40, fontWeight: 700, fontFamily: 'Georgia, serif', color: warn ? 'var(--bad)' : 'var(--ink)', transition: 'color .3s' }}>{v}</div>
-    </div>
-  )
+export default function RetryChain(){
+ const [retry,setRetry]=useState(2)
+ const [escalate,setEscalate]=useState(true)
+ const count=retry+1+(escalate?1:0)
+ const cost=retry+1+(escalate?100:0)
+ const steps=Array.from({length:retry+1},(_,i)=>({name:'Luna',ok:!escalate&&i===retry,cost:1}))
+ if(escalate) steps.push({name:'Astra',ok:true,cost:100})
+ const gap=24, w=(1408-gap*(steps.length-1))/steps.length
+ return <div className="s">
+ <Kick>1 · MASALAH · BIAYA EKSEKUSI</Kick>
+ <Title>Model murah belum tentu <em>murah hingga tugas selesai</em></Title>
+ <Box x={96} y={185} w={1408} h={65} style={{background:'var(--soft)',borderRadius:14,padding:'15px 24px',boxSizing:'border-box',fontSize:25}}><strong>Satu tugas pengguna</strong> · coba model murah, ulangi jika gagal terdeteksi</Box>
+ {steps.map((s,i)=><Box key={i} x={96+i*(w+gap)} y={280} w={w} h={170} style={{background:s.name==='Luna'?'#EEF4FF':'#FFF6DA',border:'2px solid '+(s.name==='Luna'?'#93B1E9':'#D6A64F'),borderRadius:14,padding:'16px 12px',boxSizing:'border-box',textAlign:'center'}}>
+ <div style={{fontSize:18,color:'var(--mute)'}}>Percobaan {i+1}</div><div style={{fontSize:30,fontWeight:700,color:s.name==='Luna'?'var(--luna)':'var(--astra)',marginTop:8}}>{s.name}</div><div style={{fontSize:24,fontWeight:700,color:s.ok?'var(--ok)':'var(--bad)',marginTop:8}}>{s.ok?'✓ Berhasil':'✗ Gagal'}</div><div style={{fontSize:22,marginTop:8}}>+{s.cost} biaya</div>
+ </Box>)}
+ {steps.slice(1).map((_,i)=><Box key={i} x={96+(i+1)*(w+gap)-gap} y={343} w={gap} h={35} style={{textAlign:'center',fontSize:24,color:'var(--mute)'}}>→</Box>)}
+ <Box x={96} y={480} w={680} h={115} style={{background:'var(--soft)',borderRadius:14,padding:'14px 22px',boxSizing:'border-box'}}>
+ <div style={{display:'flex',justifyContent:'space-between',fontSize:24}}><label htmlFor="retry-count">Jumlah pengulangan Luna</label><strong>{retry} retry</strong></div>
+ <input id="retry-count" type="range" min={0} max={5} value={retry} onChange={e=>setRetry(Number(e.target.value))} style={{width:'100%',accentColor:'#2F62D8',marginTop:12}}/>
+ </Box>
+ <Box x={804} y={480} w={700} h={115} style={{background:'var(--soft)',borderRadius:14,padding:'18px 22px',boxSizing:'border-box',fontSize:24}}>
+ <label style={{display:'flex',alignItems:'center',gap:14,cursor:'pointer'}}><input type="checkbox" checked={escalate} onChange={e=>setEscalate(e.target.checked)} style={{width:25,height:25,accentColor:'#2F62D8'}}/>Luna tetap gagal → eskalasi ke Astra</label>
+ <div style={{fontSize:20,color:'var(--ink2)',marginTop:10}}>{escalate?'Astra diasumsikan berhasil.':'Luna berhasil pada percobaan terakhir.'}</div>
+ </Box>
+ <Box x={96} y={620} w={1408} h={105} style={{border:'1px solid var(--line)',borderRadius:14,display:'flex',alignItems:'center',justifyContent:'space-around'}}>
+ {[[String(count)+'×','Total panggilan'],[String(cost)+' satuan','Akumulasi biaya'],[String(count)+' putaran','Eksekusi berurutan']].map(([v,l])=><div key={l} style={{textAlign:'center'}}><div style={{fontSize:38,fontWeight:700,fontFamily:'Georgia',color:'var(--luna)'}}>{v}</div><div style={{fontSize:21,color:'var(--ink2)'}}>{l}</div></div>)}
+ </Box>
+ <Box x={96} y={750} w={1408} h={70} style={{background:'#EDF2FF',borderRadius:12,padding:'10px 24px',boxSizing:'border-box'}}><div style={{fontSize:27,fontWeight:700}}>Biaya per panggilan ≠ biaya penyelesaian tugas</div><div style={{fontSize:21}}>Pertimbangkan biaya sekaligus peluang keberhasilan model.</div></Box>
+ <Box x={96} y={838} w={1408} h={40} style={{fontSize:17,color:'var(--mute)'}}>Ilustrasi retry umum, bukan protokol CARE. Asumsi biaya tetap: Luna 1, Astra 100; bukan rata-rata biaya aktual.</Box>
+ </div>
 }
