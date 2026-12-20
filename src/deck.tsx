@@ -11,6 +11,7 @@ import { FiturTextual, FiturTools, FiturSchemaSemantic } from './slides/FiturDet
 import CareFlow from './slides/CareFlow'
 import ResearchGap from './slides/ResearchGap'
 import IndustryRouting from './slides/IndustryRouting'
+import DatasetPhases from './slides/DatasetPhases'
 import Contributions from './slides/Contributions'
 import ReceiptFlow from './slides/ReceiptFlow'
 import RetryChain from './slides/RetryChain'
@@ -138,7 +139,7 @@ export const DECK: Entry[] = [
     comp: FiturContoh,
     notes: 'Satu tugas asli simple_python_0 dari BFCL V4 commit 6ea5797. Tab input memperlihatkan instruksi dan schema asli. Tab struktural memuat 34 nilai dari CSV Phase 1, dan tab semantik memuat dua vektor 384 dimensi serta tiga statistik dari feature_matrix.parquet. Karena hanya satu alat, mean dan max sama serta std nol. Nilai tampilan dibulatkan, nilai sumber disimpan. Label keberhasilan belum tersedia. Tidak ada ground truth pada input.',
   },
-  html(14),
+  { ...comp(14, DatasetPhases), title: 'Pembagian data dan tahapan eksperimen', interactive: false, notes: 'Training 2.185 tugas: melatih estimator, validasi silang kelompok dan pemilihan hyperparameter. Calibration 729 tugas: melatih kalibrator dari prediksi estimator dan label aktual, menghitung LCB dan memilih konfigurasi lambda, alpha, K. Bootstrap mengambil sampel ulang training dan calibration secara terpisah, melatih ulang estimator dan kalibrator. Final test 727 tugas: menggunakan seluruh komponen beku untuk prediksi, kalibrasi, LCB, routing dan evaluasi biaya serta keandalan. Label final test disegel sampai artefak dibekukan. Tidak ada pelatihan ulang atau penyetelan pada final test.' },
   html(15),
   { ...comp(16, CpstInteractive), interactive: false },
   html(17),
