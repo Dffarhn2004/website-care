@@ -1,22 +1,43 @@
 import { Box, Kick, Title, T } from '../ui'
-const colors = ['#2F62D8','#A86C00','#16865B']
-const backgrounds = ['#EDF2FF','#FFF5DB','#E6F5EE']
 export function EvaluationMetrics(){
+ const panel={border:'1px solid #D5DDEB',borderRadius:16,padding:'18px 24px',boxSizing:'border-box' as const}
  return <div className="s">
  <Kick>3 · PENELITIAN · EVALUASI 1/2</Kick>
  <Title>Metrik <em>keberhasilan CARE</em></Title>
- <T x={96} y={160} size={26}>Apa yang diukur untuk menilai kualitas dan efisiensi routing?</T>
- {[
- {head:'01 · Metrik utama',items:[['CPST','Total biaya ÷ jumlah tugas berhasil'],['Keandalan (R)','Jumlah tugas berhasil ÷ seluruh tugas yang dinilai']],foot:'Biaya lebih rendah, keandalan tetap terjaga.'},
- {head:'02 · Kualitas prediksi',items:[['Log loss','Menilai kesalahan probabilitas, terutama prediksi yakin tetapi salah.'],['Brier score','Rata-rata kuadrat selisih probabilitas dan label aktual.']],foot:'Semakin kecil, semakin baik.'},
- {head:'03 · Metrik pendukung',items:[['Total biaya','Biaya ekuivalen API, termasuk pemulihan.'],['Waktu penyelesaian','Rata-rata, median, p90 dan p95.']],foot:'Menjelaskan dampak operasional.'}
- ].map((p,i)=><Box key={p.head} x={96+i*478} y={225} w={452} h={465} style={{background:backgrounds[i],borderTop:'7px solid '+colors[i],borderRadius:18,padding:'24px 28px',boxSizing:'border-box',display:'flex',flexDirection:'column'}}>
- <div style={{fontSize:25,fontWeight:700,color:colors[i]}}>{p.head}</div>
- {p.items.map(([n,v])=><div key={n} style={{marginTop:24}}><div style={{fontSize:30,fontWeight:700,fontFamily:'Georgia'}}>{n}</div><div style={{fontSize:24,lineHeight:1.3,marginTop:8}}>{v}</div></div>)}
- <div style={{marginTop:'auto',borderTop:'1px solid '+colors[i]+'44',paddingTop:12,fontSize:21,color:colors[i],fontWeight:600}}>{p.foot}</div>
- </Box>)}
- <Box x={96} y={720} w={1408} h={96} style={{background:'#F1F4F9',borderRadius:14,padding:'16px 24px',boxSizing:'border-box'}}>
- <div style={{fontSize:24,fontWeight:700}}>Fokus utama: CPST dan keandalan harus dinilai bersama.</div><div style={{fontSize:22,marginTop:7}}>Selanjutnya, metrik yang sama digunakan untuk membandingkan CARE dengan strategi lain.</div></Box>
+ <T x={96} y={158} size={24}>Ilustrasi cara membaca hasil evaluasi, bukan hasil eksperimen.</T>
+ <Box x={96} y={210} w={690} h={420} style={panel}>
+ <div style={{fontSize:27,fontWeight:700,color:'#2F62D8'}}>01 · CPST dan keandalan</div>
+ <svg viewBox="0 0 620 270" width="100%" height="270" style={{marginTop:8}}>
+ <rect x="72" y="15" width="510" height="72" fill="#E6F5EE"/>
+ <path d="M72 15 V230 H582" stroke="#0F1B33" strokeWidth="2" fill="none"/>
+ <path d="M72 87 H582" stroke="#16865B" strokeDasharray="7 5" strokeWidth="2"/>
+ <g fontSize="18" fill="#44506A"><text x="63" y="22" textAnchor="end">100%</text><text x="63" y="93" textAnchor="end">90%</text><text x="63" y="235" textAnchor="end">70%</text><text x="575" y="79" textAnchor="end" fill="#16865B">Contoh target</text><text x="327" y="260" textAnchor="middle">CPST (lebih kecil lebih baik)</text><text transform="translate(14 128) rotate(-90)" textAnchor="middle">Keandalan</text></g>
+ <circle cx="150" cy="158" r="8" fill="#2F62D8"/><text x="166" y="164" fontSize="20">A</text>
+ <circle cx="500" cy="44" r="8" fill="#A86C00"/><text x="515" y="50" fontSize="20">B</text>
+ <circle cx="230" cy="51" r="9" fill="#16865B"/><text x="245" y="46" fontSize="20" fill="#16865B">C</text>
+ </svg>
+ <div style={{fontSize:22,fontWeight:600}}>Ideal: CPST rendah dan target keandalan terpenuhi.</div>
+ <div style={{fontSize:19,color:'var(--mute)',marginTop:5}}>A, B, C adalah strategi hipotetis.</div>
+ </Box>
+ <Box x={810} y={210} w={694} h={420} style={panel}>
+ <div style={{fontSize:27,fontWeight:700,color:'#A86C00'}}>02 · Kualitas prediksi</div>
+ <svg viewBox="0 0 620 270" width="100%" height="270" style={{marginTop:8}}>
+ <path d="M80 15 V230 H570" stroke="#0F1B33" strokeWidth="2" fill="none"/>
+ <path d="M80 230 L570 15" stroke="#929BAD" strokeDasharray="7 5" strokeWidth="2"/>
+ <path d="M80 230 L178 208 L276 180 L374 144 L472 91 L570 15" stroke="#A86C00" strokeWidth="4" fill="none"/>
+ <path d="M80 230 L178 191 L276 148 L374 104 L472 61 L570 15" stroke="#2F62D8" strokeWidth="4" fill="none"/>
+ <g fontSize="18" fill="#44506A"><text x="70" y="22" textAnchor="end">1</text><text x="70" y="235" textAnchor="end">0</text><text x="570" y="248" textAnchor="middle">1</text><text x="325" y="265" textAnchor="middle">Probabilitas prediksi</text><text transform="translate(22 125) rotate(-90)" textAnchor="middle">Frekuensi berhasil</text></g>
+ </svg>
+ <div style={{fontSize:19,display:'flex',gap:20}}><span style={{color:'#A86C00'}}>━ Sebelum</span><span style={{color:'#2F62D8'}}>━ Sesudah</span><span style={{color:'#76829A'}}>┄ Ideal</span></div>
+ <div style={{fontSize:21,marginTop:8}}>Log loss dan Brier score: semakin kecil semakin baik.</div>
+ </Box>
+ <Box x={96} y={650} w={1408} h={165} style={{...panel,background:'#F1F4F9'}}>
+ <div style={{fontSize:25,fontWeight:700,color:'#16865B'}}>03 · Metrik pendukung</div>
+ <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:45,marginTop:8}}>
+ <div><div style={{fontSize:20,fontWeight:600}}>Total biaya (satuan ekuivalen API)</div>{[100,110].map((v,i)=><div key={v} style={{display:'flex',alignItems:'center',gap:12,fontSize:18,marginTop:5}}><span>{i===0?'A':'B'}</span><div style={{width:330*v/110,height:12,background:'#2F62D8',borderRadius:4}}/>{v}</div>)}</div>
+ <div><div style={{fontSize:20,fontWeight:600}}>Waktu penyelesaian (detik)</div>{[2,4,5].map((v,i)=><div key={v} style={{display:'flex',alignItems:'center',gap:12,fontSize:17,marginTop:3}}><span style={{width:65}}>{['Median','p90','p95'][i]}</span><div style={{width:300*v/5,height:10,background:'#16865B',borderRadius:4}}/>{v}s</div>)}</div>
+ </div></Box>
+ <T x={96} y={840} size={19} color="var(--mute)">Seluruh angka hipotetis. Target aktual ditetapkan pada calibration; latency juga dilaporkan sebagai rata-rata.</T>
  </div>
 }
 export function EvaluationBaselines(){
