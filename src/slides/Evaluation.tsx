@@ -49,8 +49,7 @@ export function EvaluationBaselines(){
  <div style={{fontSize:28,fontWeight:700}}>Strategi pembanding</div>
  {[
  ['Model tetap','Always-Efficient, Always-Frontier, Best Static Feasible'],
- ['Routing alternatif','Random Mix, Category Lookup, Router estimasi titik'],
- ['Acuan retrospektif','Oracle (bukan strategi yang dapat diterapkan langsung)']
+ ['Routing alternatif','Random Mix, Category Lookup, Router estimasi titik']
  ].map(([n,v])=><div key={n} style={{marginTop:22}}><div style={{fontSize:24,fontWeight:700,color:'#2F62D8'}}>{n}</div><div style={{fontSize:23,lineHeight:1.3,marginTop:5}}>{v}</div></div>)}
  </Box>
  <Box x={804} y={220} w={700} h={430} style={{border:'1px solid #D5DDEB',borderRadius:18,padding:'24px 30px',boxSizing:'border-box'}}>
