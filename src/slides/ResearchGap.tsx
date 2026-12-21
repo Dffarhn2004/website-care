@@ -11,8 +11,8 @@ const PAPERS = [
 
 const GROUPS = [
   { title: 'Berbasis hasil eksekusi', papers: [0, 2], method: 'Menilai hasil model setelah eksekusi.', gap: 'Memilih model awal sebelum eksekusi.' },
-  { title: 'Berbasis prediksi', papers: [1, 5], method: 'Memprediksi preferensi atau keberhasilan tugas.', gap: 'Mempertimbangkan ketidakpastian estimasi melalui LCB.' },
-  { title: 'Berbasis ketidakpastian', papers: [3, 4], method: 'Memanfaatkan informasi ketidakpastian dalam routing.', gap: 'Menguji LCB pra-eksekusi pada tugas pemanggilan fungsi.' },
+  { title: 'Berbasis ketidakpastian', papers: [3, 4], method: 'Memanfaatkan ketidakpastian dari keluaran model.', gap: 'Mengestimasi ketidakpastian sebelum eksekusi.' },
+  { title: 'Berbasis prediksi', papers: [1, 5], method: 'Memprediksi preferensi atau keberhasilan model sebelum eksekusi.', gap: 'Mempertimbangkan ketidakpastian estimasi melalui bootstrap LCB.' },
 ]
 export default function ResearchGap() {
   const columns = '440px 430px 1fr'
@@ -25,7 +25,7 @@ export default function ResearchGap() {
         <div style={{display:'grid',gridTemplateColumns:columns,background:'var(--ink)',color:'#fff',height:54,alignItems:'center',padding:'0 24px',fontSize:24,fontWeight:700}}>
           <span>Pendekatan</span><span>Cara kerja</span><span>Posisi CARE</span>
         </div>
-        {GROUPS.map((g,i)=><div key={g.title} style={{display:'grid',gridTemplateColumns:columns,alignItems:'center',height:121,padding:'0 24px',borderTop:'1px solid var(--line)',background:i===1?'#EEF4FF':i===2?'#FAFBFD':'#fff'}}>
+        {GROUPS.map((g,i)=><div key={g.title} style={{display:'grid',gridTemplateColumns:columns,alignItems:'center',height:121,padding:'0 24px',borderTop:'1px solid var(--line)',background:i===2?'#EEF4FF':i===1?'#FAFBFD':'#fff'}}>
           <div style={{paddingRight:24}}>
             <div style={{fontSize:26,fontWeight:700,marginBottom:7}}>{g.title}</div>
             {g.papers.map(j=><div key={j} style={{fontSize:19,lineHeight:1.3}}>
@@ -33,7 +33,7 @@ export default function ResearchGap() {
             </div>)}
           </div>
           <div style={{fontSize:25,lineHeight:1.25,paddingRight:32}}>{g.method}</div>
-          <div style={{fontSize:25,lineHeight:1.25,color:i===1?'var(--luna)':'var(--ink2)',fontWeight:i===1?600:400}}>{g.gap}</div>
+          <div style={{fontSize:25,lineHeight:1.25,color:i===2?'var(--luna)':'var(--ink2)',fontWeight:i===2?600:400}}>{g.gap}</div>
         </div>)}
       </Box>
       <Box x={96} y={660} w={1408} h={148} style={{display:'flex',alignItems:'center',background:'#EEF4FF',borderLeft:'7px solid var(--luna)',borderRadius:16,padding:'18px 26px'}}>
