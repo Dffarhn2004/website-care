@@ -1,110 +1,63 @@
 import type { ComponentType } from 'react'
-import raw from './generated/slides.json'
-import UsersScale from './slides/UsersScale'
-import Pipeline from './slides/Pipeline'
-import LcbInteractive from './slides/LcbInteractive'
-import CpstInteractive from './slides/CpstInteractive'
-import VideoSlide from './slides/VideoSlide'
-import FiturExtraction from './slides/FiturExtraction'
-import FiturContoh from './slides/FiturContoh'
-import CareFlow from './slides/CareFlow'
-import ReceiptFlow from './slides/ReceiptFlow'
-import RetryChain from './slides/RetryChain'
-import AgenticIntro from './slides/AgenticIntro'
+import * as L from './materi/latar'
+import * as M from './materi/metode'
+import * as E from './materi/evaluasi'
 
-export type Entry = {
-  id: string
-  title: string
-  kick: string
-  notes: string
-  html?: string
-  comp?: ComponentType
-  interactive?: boolean
-}
+export type Entry = { id: string; bab: string; title: string; notes: string; comp: ComponentType }
 
-type Raw = { id: string; old: number; title: string; kick: string; dark: boolean; alt: string; notes: string; html: string }
-const S = raw as Raw[]
-const html = (old: number, title?: string): Entry => {
-  const r = S.find((x) => x.old === old)!
-  return { id: r.id, title: title ?? r.title, kick: r.kick, notes: r.notes, html: r.html }
-}
-const comp = (old: number, c: ComponentType): Entry => {
-  const r = S.find((x) => x.old === old)!
-  return { id: r.id, title: r.title, kick: r.kick, notes: r.notes, comp: c, interactive: true }
-}
+const e = (id: string, bab: string, title: string, comp: ComponentType, notes: string): Entry => ({ id, bab, title, comp, notes })
 
 export const DECK: Entry[] = [
-  html(1, 'Judul'),
-  {
-    id: 'agentik',
-    title: 'Apa itu agentik?',
-    kick: '1 · MASALAH',
-    interactive: true,
-    comp: AgenticIntro,
-    notes:
-      'Sebelum bicara biaya, kita samakan dulu istilahnya. LLM biasa hanya menjawab: ada pertanyaan, ada jawaban, satu panggilan. Sistem agentik bertindak untuk mencapai tujuan. Misalnya saya minta pesankan tiket pesawat ke Bali. Ia memutuskan sendiri langkahnya: mencari penerbangan, membandingkan harga dan jam, mengisi data penumpang, lalu memesan dan membayar. Tiap langkah ia memakai alat atau fungsi, melihat hasilnya, lalu memutuskan langkah berikutnya. Langkah dan nama fungsi di sini hanya ilustrasi. Yang penting, biasanya tiap langkah adalah satu panggilan model, jadi satu tugas agentik berarti banyak panggilan, dan tiap panggilan ada tagihannya. Memanggil fungsi yang tepat dengan parameter yang tepat itulah yang diukur benchmark BFCL yang saya pakai.',
-  },
-  html(2),
-  {
-    id: 'skala',
-    title: 'Satu orang tak terasa, seribu orang terasa',
-    kick: '1 · MASALAH',
-    interactive: true,
-    comp: UsersScale,
-    notes:
-      'Satu orang yang memakai model frontier untuk semua tugasnya hanya menghabiskan sekitar satu dolar sehari, hampir tidak terasa. Tetapi ketika pemakainya seribu orang, angkanya menjadi sekitar seribu seratus dolar per hari, dan selisihnya dengan model ringan sekitar tiga puluh tiga ribu dolar per bulan. Asumsinya seratus tugas per orang per hari; silakan geser jumlah pengguna dan tugas untuk melihat bagaimana angkanya berubah. Ini kasus terburuk dan hanya ilustrasi, bukan hasil penelitian. Karena itu memilih model per tugas menjadi penting ketika skalanya besar.',
-  },
-  comp(3, ReceiptFlow),
-  {
-    ...comp(4, RetryChain),
-    title: 'Selalu yang murah: dipanggil berkali-kali',
-    notes:
-      'Lalu kenapa tidak selalu coba model murah dulu, dan naik kalau gagal? Kalau model murah berhasil di percobaan pertama, itu memang sangat murah. Tetapi pada tugas yang ia gagal terus, biayanya justru sedikit di atas langsung ke model mahal, 103 berbanding 100 satuan, dan pengguna menunggu empat putaran. Lebih parah lagi, kalau salahnya tampak valid, tidak ada yang mencoba ulang. Contoh dari uji coba: model murah mengisi type dengan violent crime, padahal yang benar violent. Karena itu model yang tepat harus dipilih di awal.',
-  },
-  html(5),
-  comp(6, CareFlow),
-  html(7),
-  comp(8, LcbInteractive),
-  html(9),
-  html(10),
-  html(11),
-  {
-    id: 'alur-data',
-    title: 'Dari BFCL mentah ke dataset beku',
-    kick: '3 · PENELITIAN · RINCIAN TEKNIS',
-    interactive: true,
-    comp: Pipeline,
-    notes:
-      'Beginilah perjalanan data dari BFCL mentah sampai menjadi dataset beku. Mulai dari 4.696 tugas di 19 kategori berskor. Saya hanya memakai pemanggilan fungsi satu giliran, jadi multi-turn, web search, dan memory dibuang, tersisa 3.641 tugas. Soal kembar atau hampir kembar dikelompokkan: ada 333 kelompok yang memuat 1.874 tugas, dan satu kelompok tidak pernah terbelah supaya tidak bocor antara data latih dan uji. Lalu kedua model mengerjakan semua soal sehingga ada 7.282 baris, dan untuk tiap soal dihitung 39 kolom fitur. Terakhir data dibagi 60, 20, 20 menurut kelompok, dan final test disegel. Klik tiap tahap untuk melihat rinciannya.',
-  },
-  html(12),
-  {
-    id: 'fitur-ekstraksi',
-    title: 'Satu soal menjadi satu baris angka',
-    kick: '3 · PENELITIAN · RINCIAN TEKNIS',
-    interactive: false,
-    comp: FiturExtraction,
-    notes:
-      'Untuk setiap soal, saya mengubahnya menjadi satu baris angka. Ada dua jalur. Jalur struktural menghitung ciri yang terlihat langsung dengan aturan pasti: seberapa panjang permintaannya, berapa alat, berapa parameter, seberapa dalam skemanya. Jalur semantik memakai model embedding E5 untuk membaca makna, terutama seberapa cocok permintaan dengan alat yang tersedia. Keduanya digabung per ID tugas. Semuanya dihitung sebelum soal dijalankan, tanpa label kategori. Kalau ditanya jumlahnya: 39 kolom, tapi banyak yang mengukur hal yang sama dengan cara berbeda, misalnya panjang dalam karakter, kata, dan token. Rincian: 35 kolom struktural didefinisikan, satu yang konstan dibuang jadi 34; semantik terdiri dari dua vektor 384 dimensi dan tiga angka kemiripan, sehingga totalnya sekitar 805 angka per tugas. ID tugas, kategori, nama berkas, dan ID kelompok bukan fitur.',
-  },
-  {
-    id: 'fitur-contoh',
-    title: 'Contoh baris dataset',
-    kick: '3 · PENELITIAN · RINCIAN TEKNIS',
-    interactive: false,
-    comp: FiturContoh,
-    notes:
-      'Beginilah bentuk satu baris dataset. Lima soal asli, dan hanya beberapa kolom wakil yang ditampilkan. Perhatikan baris keempat: soal itu tidak punya alat, jadi kemiripan instruksi dan alat sengaja kosong, bukan nol, karena nol berarti tidak mirip sedangkan kosong berarti tidak ada yang dibandingkan. Kolom hasil Luna dan Astra baru terisi setelah soal dijalankan di fase eksekusi.',
-  },
-  html(14),
-  html(15),
-  { ...comp(16, CpstInteractive), interactive: false },
-  html(17),
-  html(18),
-  html(19),
-  html(20),
-  html(21),
-  comp(22, VideoSlide),
-  html(23, 'Penutup'),
+  e('judul', 'Latar belakang', 'Judul', L.Judul,
+    'Assalamualaikum warahmatullahi wabarakatuh. Saya Muhammad Daffa Raihan. Saya akan mempresentasikan proposal tesis tentang pemilihan model LLM untuk setiap tugas, dengan mempertimbangkan biaya dan keandalan.'),
+  e('fungsi', 'Latar belakang', 'Pemanggilan fungsi', L.Fungsi,
+    'LLM tidak hanya menjawab dengan teks. LLM juga dapat memanggil fungsi. Pada contoh ini, pengguna meminta luas segitiga. LLM memilih fungsi yang sesuai dan mengisi alas 10 serta tinggi 5. Jawabannya benar jika fungsi dan parameternya benar. Sistem agentik menyelesaikan pekerjaan melalui beberapa pemanggilan seperti ini. Penelitian saya menguji satu langkah dasarnya.'),
+  e('tarif', 'Latar belakang', 'Tarif dua LLM', L.Biaya,
+    'Setiap pemanggilan LLM memerlukan biaya. Tarif resmi GPT-6 Astra adalah 100 kali tarif GPT-6 Luna, baik untuk token masukan maupun keluaran. Dengan asumsi 750 token masukan dan 75 token keluaran, 100.000 tugas memerlukan sekitar 11 dolar pada Luna dan 1.125 dolar pada Astra. Jumlah tugas dapat diubah pada tombol.'),
+  e('masalah', 'Latar belakang', 'Masalah', L.Masalah,
+    'Jika semua tugas dikirim ke Astra, biaya setiap tugas tinggi, termasuk tugas yang sebenarnya dapat diselesaikan Luna. Jika semua tugas dikirim ke Luna, tugas yang tidak mampu diselesaikan Luna akan gagal. Karena itu, LLM perlu dipilih untuk setiap tugas. Kesulitannya, pemilihan dilakukan sebelum tugas dijalankan, sehingga hasilnya belum diketahui.'),
+  e('rumusan', 'Rumusan masalah', 'Rumusan masalah dan tujuan', L.Rumusan,
+    'Ada dua rumusan masalah. Pertama, bagaimana merancang model pemilihan LLM dan seberapa tepat prediksinya. Kedua, bagaimana biaya dan keandalannya dibandingkan dengan beberapa strategi pembanding. Keandalan adalah proporsi tugas yang diselesaikan dengan benar menurut penilai resmi BFCL.'),
+  e('terdahulu', 'Penelitian terdahulu', 'Penelitian terdahulu', L.Terdahulu,
+    'Hybrid LLM dan RouteLLM memilih model berdasarkan teks permintaan. Switchcraft paling dekat dengan penelitian saya karena juga membahas pemanggilan alat. Switchcraft menambahkan panjang teks, jumlah alat, dan jumlah giliran. Penelitian saya menambahkan rincian parameter, kedalaman skema, dan kemiripan instruksi dengan alat.'),
+  e('tambahan', 'Penelitian terdahulu', 'Fitur tambahan dan alasannya', L.Tambahan,
+    'Fitur ini ditambahkan karena pada pemanggilan fungsi, LLM harus memilih fungsi yang tepat dan juga mengisi parameternya dengan benar. Jumlah parameter, tipe, dan kedalaman skema menggambarkan aturan pengisian. Kemiripan instruksi dengan alat menggambarkan kesesuaian alat. Alasan ini masih dugaan, sehingga saya uji dengan membandingkan hasil tanpa dan dengan fitur tambahan.'),
+  e('tahapan', 'Metode', 'Lima langkah penelitian', M.Tahapan,
+    'Penelitian dilakukan dalam lima langkah: menyiapkan data, menjalankan semua tugas pada dua LLM, menghitung fitur, melatih model pemilihan, dan menguji hasilnya. Setiap langkah saya jelaskan pada slide berikutnya.'),
+  e('dataset', 'Metode', 'Dataset BFCL V4', M.Dataset,
+    'Data berasal dari BFCL versi 4, yaitu benchmark pemanggilan fungsi dari Berkeley. Dari 4.696 tugas, saya memakai 3.641 tugas single-turn dari 13 kategori. BFCL dipilih karena setiap tugas memiliki kunci jawaban dan penilai resmi. Kategori lain tidak dipakai karena memerlukan percakapan lanjutan, memori, atau layanan pencarian dari luar.'),
+  e('single-turn', 'Metode', 'Arti single-turn', M.SingleTurn,
+    'Single-turn berarti satu permintaan pengguna dan satu respons model. Dalam satu respons boleh ada lebih dari satu panggilan fungsi, misalnya mengecek cuaca di dua kota. Pada multi-turn, percakapan berlanjut dan LLM memakai hasil sebelumnya. Penelitian ini hanya memakai single-turn.'),
+  e('pilih-llm', 'Metode', 'Alasan memilih Luna dan Astra', M.PilihLLM,
+    'Penelitian ini menguji pemilihan antara satu LLM murah dan satu LLM mahal, seperti RouteLLM dan Hybrid LLM. Saya memilih Luna dan Astra karena tarifnya terendah dan tertinggi pada GPT-6. Sol berada di antara keduanya. Menambahkan Sol berarti menjalankan lagi 3.641 tugas dan mengubah pilihan dari dua menjadi tiga LLM, sehingga Sol menjadi penelitian lanjutan. GPT-6 Terra tidak ada pada daftar harga OpenAI. Yang ada adalah GPT-6.1 Terra. Saya tidak menyatakan bahwa Luna dan Astra adalah pasangan terbaik. Hasilnya hanya berlaku untuk pasangan ini.'),
+  e('label', 'Metode', 'Hasil lulus atau gagal', M.Label,
+    'Setiap tugas dijalankan pada Luna dan Astra. Penilai resmi BFCL mencocokkan jawaban dengan kunci, lalu memberi hasil lulus atau gagal. Dengan 3.641 tugas dan dua LLM, diperoleh 7.282 hasil. Kunci jawaban hanya dipakai penilai dan tidak menjadi fitur.'),
+  e('fitur', 'Metode', 'Fitur struktural dan semantik', M.Fitur,
+    'Permintaan dan definisi alat diubah menjadi angka. Fitur struktural dihitung langsung, misalnya jumlah fungsi dan jumlah parameter. Fitur semantik mewakili makna teks dalam bentuk embedding. Penggunaan embedding untuk memilih model mengacu pada RouteLLM. Semua fitur dihitung sebelum tugas dijalankan.'),
+  e('peluang', 'Metode', 'Kalibrasi dan batas bawah', M.Peluang,
+    'Model prediksi menghasilkan peluang berhasil, misalnya 0,90. Peluang ini dikalibrasi agar sesuai dengan frekuensi keberhasilan yang teramati, menjadi 0,83. Setelah itu dihitung batas bawahnya dengan bootstrap, yaitu mengulang perhitungan pada banyak sampel data, menjadi 0,75. Pada ambang 0,80, peluang terkalibrasi masih memenuhi ambang, tetapi batas bawahnya tidak. Semua angka ini contoh.'),
+  e('aturan', 'Metode', 'Aturan pemilihan LLM', M.Aturan,
+    'Sebuah LLM disebut layak jika batas bawah peluang berhasilnya mencapai ambang lambda. CARE memilih LLM termurah yang layak. Jika Luna layak, Luna dipilih. Jika hanya Astra yang layak, Astra dipilih. Jika tidak ada yang layak, dipilih LLM dengan batas bawah tertinggi. Bila selisihnya kurang dari 0,01, dipilih yang lebih murah. Nilai pada slide dapat digeser untuk menunjukkan perubahan keputusan.'),
+  e('pembagian', 'Metode', 'Pembagian data', M.Pembagian,
+    'Data dibagi menjadi 60 persen data latih, 20 persen data kalibrasi, dan 20 persen data uji. Data uji dibuka satu kali setelah semua aturan ditetapkan. Tugas yang sama atau sangat mirip ditempatkan pada bagian yang sama untuk mencegah kebocoran data.'),
+  e('ambang', 'Metode', 'Penentuan ambang', M.Ambang,
+    'Ambang lambda tidak ditentukan dari data uji. Ada empat calon, yaitu 0,80 sampai 0,95. Setiap calon dicoba pada data kalibrasi. Calon harus memenuhi tiga syarat: keandalannya tidak turun melebihi batas, galat kalibrasinya tidak melebihi batas, dan jumlah tugas tanpa LLM layak tidak terlalu banyak. Dari calon yang memenuhi syarat, dipilih yang perkiraan biayanya terendah. Jika tidak ada yang memenuhi syarat, dipakai ambang tertinggi dan hal itu dilaporkan. Rentang calon adalah pilihan rancangan saya, bukan nilai baku dari literatur. Nilai batas untuk syarat tersebut ditetapkan setelah uji coba dan sebelum data uji dibuka.'),
+  e('macro-f1', 'Evaluasi', 'Metrik RQ1: macro-F1', E.MacroF1,
+    'RQ1 diukur dengan macro-F1, yaitu rata-rata F1 kelas berhasil dan F1 kelas gagal. Contohnya, dari 100 tugas terdapat 80 berhasil dan 20 gagal. Model yang selalu memprediksi berhasil memiliki akurasi 0,80, tetapi macro-F1 hanya 0,44 karena tidak mengenali kegagalan. Angka ini contoh. Proporsi sebenarnya belum diketahui, sehingga saya memilih metrik yang tetap sesuai bila data tidak seimbang.'),
+  e('cpst', 'Evaluasi', 'Metrik RQ2: keandalan dan biaya', E.Biaya2,
+    'RQ2 diukur dengan keandalan dan biaya per tugas berhasil, atau CPST. Total biaya mencakup tugas yang gagal. Pada contoh ini, total biaya strategi B lebih tinggi, tetapi tugas yang berhasil juga lebih banyak, sehingga biaya per tugas berhasil turun dari 1,25 menjadi 1,22.'),
+  e('pembanding', 'Evaluasi', 'Lima strategi pembanding', E.Pembanding,
+    'CARE dibandingkan dengan lima strategi. Always-Astra dan Always-Luna memakai satu LLM untuk semua tugas. Pemilihan acak tidak melihat isi tugas. Router estimasi titik memakai peluang tanpa batas bawah. RouteLLM adalah router dari penelitian terdahulu. RouteLLM dilatih dengan data percakapan, sehingga hasilnya dibaca sebagai pembanding deskriptif.'),
+  e('batasan', 'Lingkup dan rencana', 'Batasan penelitian', E.Batasan,
+    'Penelitian dibatasi pada pemanggilan fungsi single-turn, data BFCL V4, dan dua LLM. Hasilnya tidak diklaim berlaku untuk agen multi-langkah atau LLM lain. Kata agentik pada judul merujuk pada pemanggilan fungsi sebagai langkah dasar kerja agen.'),
+  e('kontribusi', 'Lingkup dan rencana', 'Kontribusi', E.Kontribusi,
+    'Ada tiga kontribusi: mekanisme pemilihan LLM, prosedur penyusunan data dan pengujian yang dapat diulang, serta hasil perbandingan biaya dan keandalan. Penelitian ini tidak mengusulkan algoritma kalibrasi atau bootstrap baru. Hasil tetap dilaporkan walaupun CARE tidak lebih baik.'),
+  e('jadwal', 'Lingkup dan rencana', 'Jadwal', E.Jadwal,
+    'Penelitian dijadwalkan dari Oktober 2026 sampai Juni 2027. Pengumpulan data direncanakan pada Januari, pengembangan CARE pada Februari, pengujian pada Maret sampai April, dan penyusunan tesis pada Mei sampai Juni.'),
+  e('penutup', 'Lingkup dan rencana', 'Ringkasan', E.Penutup,
+    'Sebagai ringkasan, penelitian ini memilih LLM untuk setiap tugas sebelum tugas dijalankan. CARE memilih LLM termurah yang layak. Hasilnya diukur dengan macro-F1, keandalan, dan biaya per tugas berhasil. Terima kasih. Saya mohon masukan dari Bapak dan Ibu.'),
+  e('istilah', 'Cadangan', 'Daftar istilah', E.Istilah, 'Slide cadangan. Dipakai jika ditanya arti istilah.'),
+  e('hipotesis', 'Cadangan', 'Hipotesis', E.Hipotesis, 'Slide cadangan. H1a dan H1b menguji kalibrasi dan batas bawah. H2a menguji apakah CARE lebih hemat daripada Always-Astra. Terhadap strategi satu LLM terbaik, yang diuji adalah biaya tidak lebih mahal melebihi batas epsilon, bukan klaim lebih hemat.'),
+  e('estimator', 'Cadangan', 'Algoritma prediksi', E.Estimator, 'Slide cadangan. Ketiga algoritma mewakili pendekatan linear, bagging, dan boosting. Tidak ada yang dianggap unggul sebelum diuji.'),
+  e('pemulihan', 'Cadangan', 'Aturan saat terjadi kegagalan', E.Pemulihan, 'Slide cadangan. Penilai BFCL tidak pernah memicu pengulangan, karena hasil penilaian baru ada setelah tugas selesai.'),
 ]
-

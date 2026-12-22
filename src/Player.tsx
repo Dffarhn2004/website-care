@@ -13,18 +13,6 @@ const fromHash = () => {
   return Math.min(DECK.length, Math.max(1, n)) - 1
 }
 
-const cap = (s: string) => s.charAt(0) + s.slice(1).toLowerCase()
-
-/** Kelompokkan slide menjadi bab dari teks kick. */
-function sectionOf(kick: string, i: number, prev: string): string {
-  const m = kick.match(/^(\d)\s*\S\s*([A-Z]+)/)
-  if (m) return cap(m[2])
-  if (kick.startsWith('CADANGAN')) return 'Cadangan'
-  if (kick.startsWith('RINGKASAN')) return 'Penutup'
-  if (i === 0) return 'Awal'
-  return prev
-}
-
 export default function Player() {
   const [idx, setIdx] = useState(fromHash)
   const [notes, setNotes] = useState(false)
@@ -37,13 +25,10 @@ export default function Player() {
 
   const sections = useMemo(() => {
     const out: { label: string; start: number; count: number }[] = []
-    let prev = 'Awal'
     DECK.forEach((d, i) => {
-      const lab = sectionOf(d.kick, i, prev)
-      prev = lab
       const last = out[out.length - 1]
-      if (last && last.label === lab) last.count++
-      else out.push({ label: lab, start: i, count: 1 })
+      if (last && last.label === d.bab) last.count++
+      else out.push({ label: d.bab, start: i, count: 1 })
     })
     return out
   }, [])
@@ -92,6 +77,7 @@ export default function Player() {
         case 'ArrowDown':
         case 'PageDown':
         case ' ':
+          if (e.key === ' ' && t instanceof HTMLButtonElement) return
           e.preventDefault()
           go(idx + 1)
           break
@@ -165,9 +151,8 @@ export default function Player() {
       >
         <div className="stage-wrap" style={{ width: W * k, height: H * k }}>
           <div className="stage" key={e.id} style={{ transform: `scale(${k})` }}>
-            {Comp ? <Comp /> : <div dangerouslySetInnerHTML={{ __html: e.html ?? '' }} />}
+            <Comp />
             <div className="pgnum">{idx + 1}</div>
-            {e.interactive && <div className="ibadge">Interaktif</div>}
           </div>
         </div>
       </div>
@@ -222,10 +207,9 @@ export default function Player() {
                 >
                   <span className="gn">{i + 1}</span>
                   <span className="gt">
-                    <small>{d.kick}</small>
-                    {d.title || 'Slide ' + (i + 1)}
+                    <small>{d.bab}</small>
+                    {d.title}
                   </span>
-                  {d.interactive && <span className="badge">interaktif</span>}
                 </button>
               ))}
             </div>

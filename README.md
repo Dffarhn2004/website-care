@@ -14,9 +14,13 @@ npm run preview
 `←` `→` / spasi: pindah slide · `N`: catatan pembicara · `G`: daftar slide · `F`: layar penuh · tautan `#/12` membuka slide 12.
 
 ## Struktur
-- `src/deck.tsx`: urutan slide. Slide statis diambil dari `src/generated/slides.json`; slide interaktif ada di `src/slides/`.
-- `tools/export_slides.py`: membuat ulang `slides.json` dan `slide.css` dari `../deck-html/build.py` (`python -I tools/export_slides.py`). Jalankan lagi bila slide statis di `build.py` berubah.
-- `public/assets/`: ikon 3D (Fluent, lisensi di `icons/LICENSE`), poster, dan `video.mp4` (versi kompres 1280p dari `Video_CARE_Sinematik_v3.mp4`).
+- `src/deck.tsx`: urutan slide dan catatan pembicara (24 slide utama, 4 slide cadangan).
+- `src/materi/latar.tsx`, `metode.tsx`, `evaluasi.tsx`: isi slide.
+- `src/materi/kit.tsx`: komponen bersama (kerangka slide, tabel, pecahan, tombol pilihan, panah).
+- `src/slide.css`: gaya slide. Biru hanya untuk Luna, cokelat-oranye hanya untuk Astra.
+- `src/Player.tsx`, `src/app.css`: navigasi dan bingkai.
+
+Slide interaktif: 3 (jumlah tugas), 15 (aturan pemilihan), 18 (macro-F1).
 
 ## Deploy ke Vercel
 Impor folder ini sebagai proyek (preset Vite terdeteksi), atau `npx vercel` lalu `npx vercel --prod`. Tautan bersifat publik bagi yang mengetahuinya.
