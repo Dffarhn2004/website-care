@@ -39,15 +39,15 @@ export function MacroF1() {
 
 export function Biaya2() {
   return (
-    <Slide sec={E} title="RQ2 diukur dengan keandalan dan biaya per tugas berhasil" src="Contoh ilustrasi untuk 100 tugas. Biaya dihitung dari jumlah token dikali tarif API.">
+    <Slide sec={E} title="RQ2 diukur dengan keandalan dan biaya per tugas berhasil" src="Contoh ilustrasi untuk 100 tugas, bukan hasil penelitian. Satu tugas berbiaya 1 satuan pada Luna dan 100 satuan pada Astra. CARE memakai Luna untuk 90 tugas dan Astra untuk 10 tugas.">
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64 }}>
         <div><p style={{ fontSize: 32, marginBottom: 22 }}><b>Keandalan</b></p><Pecahan a="jumlah tugas berhasil" b="jumlah tugas yang dinilai" /></div>
         <div><p style={{ fontSize: 32, marginBottom: 22 }}><b>Biaya per tugas berhasil (CPST)</b></p><Pecahan a="total biaya, termasuk tugas yang gagal" b="jumlah tugas berhasil" /></div>
       </div>
       <Tabel num style={{ marginTop: 56 }} w={['24%', '19%', '19%', '16%', '22%']} head={['Contoh', 'Total biaya (satuan)', 'Tugas berhasil', 'Keandalan', 'Biaya per tugas berhasil']}
-        rows={[['Strategi A', 100, '80 dari 100', '80%', '100 ÷ 80 = 1,25'], ['Strategi B', 110, '90 dari 100', '90%', <b>110 ÷ 90 = 1,22</b>]]} />
+        rows={[['Always-Luna', '100', '80 dari 100', '80%', '100 ÷ 80 = 1,25'], ['CARE', '1.090', '90 dari 100', '90%', <b>1.090 ÷ 90 = 12,1</b>], ['Always-Astra', '10.000', '90 dari 100', '90%', '10.000 ÷ 90 = 111,1']]} />
       <p className="note" style={{ position: 'absolute', bottom: 24 }}>
-        Total biaya strategi B lebih tinggi, tetapi biaya untuk setiap tugas yang berhasil lebih rendah.
+        Pada contoh ini, CARE lebih hemat daripada Always-Astra dan lebih andal daripada Always-Luna.
       </p>
     </Slide>
   )
@@ -61,7 +61,7 @@ export function Pembanding() {
           [<span className="ca">Always-Astra</span>, 'Selalu Astra', 'Apakah CARE lebih hemat?'],
           [<span className="cl">Always-Luna</span>, 'Selalu Luna', 'Apakah CARE lebih andal, dan berapa biayanya?'],
           ['Pemilihan acak', 'Acak, tanpa melihat isi tugas', 'Apakah fitur tugas berguna?'],
-          ['Router estimasi titik', 'Peluang terkalibrasi, tanpa batas bawah', 'Apakah batas bawah berguna?'],
+          ['CARE tanpa LCB', 'Peluang terkalibrasi, tanpa batas bawah', 'Apakah batas bawah berguna?'],
           ['RouteLLM', 'Router dari penelitian terdahulu', 'Bagaimana hasil CARE dibandingkan router yang sudah ada?'],
         ]} />
     </Slide>
@@ -171,9 +171,9 @@ export function Hipotesis() {
       <Tabel w={['10%', '52%', '38%']} head={['Kode', 'Hipotesis', 'Ukuran']}
         rows={[
           ['H1a', 'Kalibrasi meningkatkan kesesuaian peluang prediksi dengan hasil', 'Log loss, Brier score, ECE'],
-          ['H1b', 'Pada keandalan yang disamakan, CPST router dengan batas bawah lebih rendah daripada router estimasi titik', 'Selisih CPST berpasangan'],
+          ['H1b', 'Pada keandalan yang disamakan, CPST CARE lebih rendah daripada CARE tanpa LCB', 'Selisih CPST berpasangan'],
           ['H2a', 'CPST CARE lebih rendah daripada Always-Astra', 'CPST dan rasio biaya'],
-          ['H2b', '(i) CPST CARE tidak melebihi strategi satu LLM terbaik lebih dari batas ε; (ii) CARE lebih baik daripada pemilihan acak', '(i) Batas atas selang 95%; (ii) kurva keandalan dan biaya'],
+          ['H2b', '(i) CPST CARE tidak melebihi satu model terbaik lebih dari batas ε; (ii) CARE lebih baik daripada pemilihan acak', '(i) Batas atas selang 95%; (ii) kurva keandalan dan biaya'],
         ]} />
     </Slide>
   )

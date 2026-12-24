@@ -137,10 +137,10 @@ export function Rumusan() {
   )
   return (
     <Slide sec="Rumusan masalah dan tujuan" title="Penelitian ini menjawab dua pertanyaan">
-      <R k="RQ1" q="Bagaimana merancang model pemilihan LLM, dan seberapa tepat model tersebut memprediksi keberhasilan tugas?"
+      <R k="RQ1" q="Bagaimana merancang model pemilihan LLM?"
         t="merancang model pemilihan LLM dan mengevaluasi ketepatan prediksinya." />
-      <R k="RQ2" q="Bagaimana biaya dan keandalan model tersebut dibandingkan dengan beberapa strategi pemilihan LLM pembanding?"
-        t="membandingkan biaya dan keandalan model tersebut dengan strategi pembanding." />
+      <R k="RQ2" q="Apakah model tersebut lebih hemat biaya dan tetap andal dibandingkan strategi pemilihan LLM lain?"
+        t="menguji biaya dan keandalan model tersebut terhadap strategi pemilihan LLM lain." />
       <p><b>Keandalan</b> adalah proporsi tugas yang diselesaikan dengan benar menurut penilai resmi BFCL V4.</p>
     </Slide>
   )
