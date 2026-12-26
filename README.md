@@ -17,7 +17,7 @@ npm run preview
 - `src/deck.tsx`: urutan slide dan catatan pembicara (24 slide utama, 4 slide cadangan).
 - `src/materi/latar.tsx`, `metode.tsx`, `evaluasi.tsx`: isi slide.
 - `src/materi/kit.tsx`: komponen bersama (kerangka slide, tabel, pecahan, tombol pilihan, panah).
-- `src/slide.css`: gaya slide. Biru hanya untuk Luna, cokelat-oranye hanya untuk Astra.
+- `src/slide.css`: gaya slide. Biru hanya untuk Luna, ungu hanya untuk Terra, hijau zaitun hanya untuk Sol, cokelat-oranye hanya untuk Astra.
 - `src/Player.tsx`, `src/app.css`: navigasi dan bingkai.
 
 Slide interaktif: 3 (jumlah tugas), 15 (aturan pemilihan), 18 (macro-F1).

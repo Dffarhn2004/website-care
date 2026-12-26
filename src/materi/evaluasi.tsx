@@ -18,12 +18,12 @@ export function MacroF1() {
     <Slide sec={E} title="RQ1 diukur dengan macro-F1" src="Contoh ilustrasi 100 tugas: 80 berhasil dan 20 gagal. Bukan hasil penelitian.">
       <div style={{ display: 'grid', gridTemplateColumns: '640px 1fr', gap: 80 }}>
         <div>
-          <p>Model memprediksi apakah LLM akan <b>berhasil</b> atau <b>gagal</b> pada suatu tugas. F1 dihitung untuk setiap kelas, lalu dirata-ratakan.</p>
+          <p>Estimator memprediksi apakah LLM akan <b>berhasil</b> atau <b>gagal</b> pada suatu tugas. F1 dihitung untuk setiap kelas, lalu dirata-ratakan.</p>
           <p className="formula" style={{ margin: '34px 0' }}>Macro-F1 = <Pecahan a="F1 berhasil + F1 gagal" b="2" /></p>
           <p>Jumlah tugas berhasil dan gagal belum tentu seimbang. Macro-F1 memberi bobot yang sama pada kedua kelas.</p>
         </div>
         <div>
-          <Opsi label="Contoh prediksi" value={k} set={setK} items={[['semua', 'Selalu memprediksi berhasil'], ['kenal', 'Mengenali kegagalan']]} />
+          <Opsi label="Contoh prediksi" value={k} set={setK} items={[['semua', 'Selalu memprediksi berhasil'], ['kenal', 'Mengenali tugas yang gagal']]} />
           <Tabel num style={{ marginTop: 26 }} w={['44%', '28%', '28%']} head={['Hasil sebenarnya', 'Diprediksi berhasil', 'Diprediksi gagal']}
             rows={[['Berhasil', <span className="ok">{tp}</span>, <span className="bad">{fn}</span>], ['Gagal', <span className="bad">{fp}</span>, <span className="ok">{tn}</span>]]} />
           <Tabel num style={{ marginTop: 34 }} w={['26%', '25%', '23%', '26%']} head={['Akurasi', 'F1 berhasil', 'F1 gagal', 'Macro-F1']}
@@ -31,7 +31,7 @@ export function MacroF1() {
         </div>
       </div>
       <p className="note" style={{ position: 'absolute', bottom: 14 }}>
-        {k === 'semua' ? 'Akurasinya 0,80 walaupun tidak satu pun kegagalan dikenali. Macro-F1 menunjukkan kelemahan tersebut.' : 'Model mengenali 14 dari 20 kegagalan, sehingga nilai macro-F1 meningkat.'}
+        {k === 'semua' ? 'Akurasinya 0,80 walaupun tidak satu pun tugas yang gagal dikenali. Macro-F1 menunjukkan kelemahan tersebut.' : 'Estimator mengenali 14 dari 20 tugas yang gagal, sehingga nilai macro-F1 meningkat.'}
       </p>
     </Slide>
   )
@@ -39,13 +39,13 @@ export function MacroF1() {
 
 export function Biaya2() {
   return (
-    <Slide sec={E} title="RQ2 diukur dengan keandalan dan biaya per tugas berhasil" src="Contoh ilustrasi untuk 100 tugas, bukan hasil penelitian. Satu tugas berbiaya 1 satuan pada Luna dan 100 satuan pada Astra. CARE memakai Luna untuk 90 tugas dan Astra untuk 10 tugas.">
+    <Slide sec={E} title="RQ2 diukur dengan keandalan dan biaya per tugas berhasil" src="Contoh ilustrasi untuk 100 tugas, bukan hasil penelitian. Biaya satu tugas: Luna 1, Terra 10, Sol 20, dan Astra 80 satuan. CARE memakai Luna untuk 70 tugas, Terra 14, Sol 8, dan Astra 8.">
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64 }}>
         <div><p style={{ fontSize: 32, marginBottom: 22 }}><b>Keandalan</b></p><Pecahan a="jumlah tugas berhasil" b="jumlah tugas yang dinilai" /></div>
         <div><p style={{ fontSize: 32, marginBottom: 22 }}><b>Biaya per tugas berhasil (CPST)</b></p><Pecahan a="total biaya, termasuk tugas yang gagal" b="jumlah tugas berhasil" /></div>
       </div>
-      <Tabel num style={{ marginTop: 56 }} w={['24%', '19%', '19%', '16%', '22%']} head={['Contoh', 'Total biaya (satuan)', 'Tugas berhasil', 'Keandalan', 'Biaya per tugas berhasil']}
-        rows={[['Always-Luna', '100', '80 dari 100', '80%', '100 ÷ 80 = 1,25'], ['CARE', '1.090', '90 dari 100', '90%', <b>1.090 ÷ 90 = 12,1</b>], ['Always-Astra', '10.000', '90 dari 100', '90%', '10.000 ÷ 90 = 111,1']]} />
+      <Tabel num style={{ marginTop: 24, ['--pad' as string]: '8px' }} w={['24%', '19%', '19%', '16%', '22%']} head={['Contoh', 'Total biaya (satuan)', 'Tugas berhasil', 'Keandalan', 'Biaya per tugas berhasil']}
+        rows={[['Always-Luna', '100', '80 dari 100', '80%', '100 ÷ 80 = 1,25'], ['Always-Terra', '1.000', '84 dari 100', '84%', '1.000 ÷ 84 = 11,9'], ['Always-Sol', '2.000', '86 dari 100', '86%', '2.000 ÷ 86 = 23,3'], ['CARE', '1.010', '90 dari 100', '90%', <b>1.010 ÷ 90 = 11,2</b>], ['Always-Astra', '8.000', '90 dari 100', '90%', '8.000 ÷ 90 = 88,9']]} />
       <p className="note" style={{ position: 'absolute', bottom: 24 }}>
         Pada contoh ini, CARE lebih hemat daripada Always-Astra dan lebih andal daripada Always-Luna.
       </p>
@@ -55,12 +55,13 @@ export function Biaya2() {
 
 export function Pembanding() {
   return (
-    <Slide sec={E} title="CARE dibandingkan dengan lima strategi" src="RouteLLM: Ong dkk. (2024), router BERT terlatih tanpa pelatihan ulang. Router ini dilatih dengan data percakapan, sehingga perbandingannya bersifat deskriptif.">
-      <Tabel w={['25%', '37%', '38%']} head={['Pembanding', 'Cara memilih LLM', 'Pertanyaan yang dijawab']}
+    <Slide sec={E} title="CARE dibandingkan dengan enam strategi" src="RouteLLM: Ong dkk. (2024), router BERT terlatih tanpa pelatihan ulang. Router ini dilatih dengan data percakapan, sehingga perbandingannya bersifat deskriptif. RouteLLM hanya memilih antara Luna dan Astra.">
+      <Tabel style={{ ['--pad' as string]: '13px' }} w={['25%', '37%', '38%']} head={['Pembanding', 'Cara memilih LLM', 'Pertanyaan yang dijawab']}
         rows={[
-          [<span className="ca">Always-Astra</span>, 'Selalu Astra', 'Apakah CARE lebih hemat?'],
-          [<span className="cl">Always-Luna</span>, 'Selalu Luna', 'Apakah CARE lebih andal, dan berapa biayanya?'],
-          ['Pemilihan acak', 'Acak, tanpa melihat isi tugas', 'Apakah fitur tugas berguna?'],
+          [<span className="ca">Always-Astra</span>, 'Selalu Astra sebagai LLM awal', 'Apakah CARE lebih hemat?'],
+          [<span className="cs">Always-Sol</span>, 'Selalu Sol sebagai LLM awal', 'Apakah satu LLM menengah sudah memadai?'],
+          [<span className="ct">Always-Terra</span>, 'Selalu Terra sebagai LLM awal', 'Apakah LLM murah kedua sudah memadai?'],
+          [<span className="cl">Always-Luna</span>, 'Selalu Luna sebagai LLM awal', 'Apakah CARE lebih andal, dan berapa biayanya?'],
           ['CARE tanpa LCB', 'Peluang terkalibrasi, tanpa batas bawah', 'Apakah batas bawah berguna?'],
           ['RouteLLM', 'Router dari penelitian terdahulu', 'Bagaimana hasil CARE dibandingkan router yang sudah ada?'],
         ]} />
@@ -77,8 +78,8 @@ export function Batasan() {
         rows={[
           ['Tugas', 'Pemanggilan fungsi single-turn', 'Agen multi-langkah, pencarian web, dan memori'],
           ['Data', '13 kategori BFCL V4', 'Benchmark lain dan permintaan tanpa penilai objektif'],
-          ['LLM', 'GPT-6 Luna dan GPT-6 Astra', 'GPT-6 Sol dan LLM lain'],
-          ['Keputusan', 'Memilih LLM satu kali di awal tugas', 'Mengganti pilihan berdasarkan pembelajaran saat sistem berjalan'],
+          ['LLM', 'GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, dan GPT-6.3 Astra', 'LLM lain'],
+          ['Keputusan', 'Memilih LLM satu kali di awal tugas', 'Melatih ulang CARE saat pengujian berjalan'],
         ]} />
       <p className="note" style={{ position: 'absolute', bottom: 24 }}>
         Kata “agentik” pada judul merujuk pada pemanggilan fungsi sebagai langkah dasar kerja agen.
@@ -108,7 +109,7 @@ export function Jadwal() {
   const J: [string, number, number][] = [
     ['Penyusunan proposal', 0, 1],
     ['Validasi dataset dan uji coba awal', 1, 2],
-    ['Pengumpulan data dua LLM', 3, 1],
+    ['Pengumpulan data empat LLM', 3, 1],
     ['Pelatihan dan pengembangan CARE', 4, 1],
     ['Pengujian dan evaluasi', 5, 2],
     ['Analisis dan penyusunan tesis', 7, 2],
@@ -138,7 +139,7 @@ export function Penutup() {
         rows={[
           ['Masalah', 'Biaya dan kemampuan LLM berbeda, sedangkan LLM harus dipilih sebelum hasil tugas diketahui'],
           ['Metode', 'CARE memprediksi peluang berhasil setiap LLM, lalu memilih LLM termurah yang layak'],
-          ['Data', '3.641 tugas pemanggilan fungsi single-turn dari BFCL V4, dijalankan pada dua LLM'],
+          ['Data', '3.641 tugas pemanggilan fungsi single-turn dari BFCL V4, dijalankan pada empat LLM'],
           ['Evaluasi', 'Macro-F1 untuk RQ1; keandalan dan biaya per tugas berhasil untuk RQ2'],
         ]} />
       <p style={{ position: 'absolute', bottom: 24, fontSize: 38 }}>Terima kasih. Saya mohon masukan dari Bapak dan Ibu.</p>
@@ -151,12 +152,14 @@ const C = 'Cadangan tanya jawab'
 export function Istilah() {
   return (
     <Slide sec={C} title="Daftar istilah">
-      <Tabel style={{ fontSize: 25 }} w={['30%', '70%']} head={['Istilah', 'Arti dalam penelitian ini']}
+      <Tabel style={{ fontSize: 25, ['--pad' as string]: '12px' }} w={['30%', '70%']} head={['Istilah', 'Arti dalam penelitian ini']}
         rows={[
+          ['Alat', 'Fungsi yang dapat dipanggil LLM'],
+          ['Estimator', 'Metode pembelajaran mesin yang memprediksi peluang berhasil setiap LLM'],
           ['Layak', 'Batas bawah peluang berhasil suatu LLM pada suatu tugas mencapai ambang λ'],
           ['Keandalan', 'Proporsi tugas yang diselesaikan dengan benar menurut penilai resmi BFCL V4'],
           ['Ambang λ', 'Batas minimum peluang untuk satu tugas, dipakai saat memilih LLM'],
-          ['Target τ', 'Batas minimum keandalan untuk seluruh tugas uji, dipakai saat menilai strategi'],
+          ['Target τ', 'Batas minimum keandalan untuk seluruh tugas final test, dipakai saat menilai strategi'],
           ['Kalibrasi', 'Penyesuaian agar peluang prediksi sesuai dengan frekuensi keberhasilan'],
           ['LCB', 'Lower confidence bound, yaitu batas bawah peluang berhasil dari pengulangan bootstrap'],
           ['CPST', 'Cost per successful task, yaitu total biaya dibagi jumlah tugas berhasil'],
@@ -171,9 +174,9 @@ export function Hipotesis() {
       <Tabel w={['10%', '52%', '38%']} head={['Kode', 'Hipotesis', 'Ukuran']}
         rows={[
           ['H1a', 'Kalibrasi meningkatkan kesesuaian peluang prediksi dengan hasil', 'Log loss, Brier score, ECE'],
-          ['H1b', 'Pada keandalan yang disamakan, CPST CARE lebih rendah daripada CARE tanpa LCB', 'Selisih CPST berpasangan'],
+          ['H1b', 'Pada keandalan yang setara, CPST CARE lebih rendah daripada CARE tanpa LCB', 'Selisih CPST berpasangan'],
           ['H2a', 'CPST CARE lebih rendah daripada Always-Astra', 'CPST dan rasio biaya'],
-          ['H2b', '(i) CPST CARE tidak melebihi satu model terbaik lebih dari batas ε; (ii) CARE lebih baik daripada pemilihan acak', '(i) Batas atas selang 95%; (ii) kurva keandalan dan biaya'],
+          ['H2b', 'CPST CARE tidak melebihi model tunggal termurah yang memenuhi target lebih dari batas ε', 'Batas atas selang 95%'],
         ]} />
     </Slide>
   )
@@ -181,15 +184,15 @@ export function Hipotesis() {
 
 export function Estimator() {
   return (
-    <Slide sec={C} title="Tiga algoritma dibandingkan untuk memprediksi peluang berhasil">
-      <Tabel w={['26%', '37%', '37%']} head={['Algoritma', 'Alasan dipilih', 'Keterbatasan']}
+    <Slide sec={C} title="Tiga estimator dibandingkan untuk memprediksi peluang berhasil">
+      <Tabel w={['26%', '37%', '37%']} head={['Estimator', 'Alasan dipilih', 'Keterbatasan']}
         rows={[
           ['Logistic Regression', 'Sederhana dan koefisiennya dapat dibaca', 'Tidak menangkap interaksi antarfitur'],
           ['Random Forest', 'Menangkap hubungan nonlinear dan interaksi antarfitur', 'Peluang keluarannya perlu dikalibrasi'],
           ['CatBoost', 'Menangani fitur numerik dan kategorikal pada data tabel', 'Peluang tidak otomatis terkalibrasi dan lebih sulit ditafsirkan'],
         ]} />
       <p className="note" style={{ position: 'absolute', bottom: 24 }}>
-        Algoritma dipilih berdasarkan <b>log loss</b> pada validasi silang, karena CARE memakai nilai peluangnya. Jika hasilnya setara, dipilih algoritma yang paling sederhana.
+        Estimator dipilih berdasarkan <b>log loss</b> pada validasi silang, karena CARE memakai nilai peluangnya. Jika hasilnya setara, dipilih estimator yang paling sederhana.
       </p>
     </Slide>
   )
@@ -197,12 +200,12 @@ export function Estimator() {
 
 export function Pemulihan() {
   return (
-    <Slide sec={C} title="Aturan jika eksekusi mengalami kegagalan" src="Nilai usulan awal. Nilai akhir ditetapkan sebelum pengujian akhir dan sama untuk semua strategi.">
+    <Slide sec={C} title="Aturan jika ada masalah saat tugas berjalan" src="Nilai usulan awal. Nilai akhir ditetapkan sebelum final test dan sama untuk semua strategi.">
       <Tabel w={['40%', '60%']} head={['Kejadian', 'Tindakan']}
         rows={[
           ['Gangguan jaringan atau layanan API', 'Diulang paling banyak dua kali pada LLM yang sama'],
-          ['Keluaran Luna tidak sesuai format atau skema fungsi', 'Tugas dijalankan satu kali pada Astra'],
-          ['Keluaran Astra tidak sesuai format atau skema fungsi', 'Tugas selesai, lalu dinilai'],
+          ['Keluaran Luna, Terra, atau Sol tidak sesuai format atau skema fungsi', 'Naik satu tingkat, paling banyak satu kali: Luna ke Terra, Terra ke Sol, atau Sol ke Astra'],
+          ['Keluaran Astra, atau keluaran setelah naik tingkat, tetap tidak sesuai', 'Tugas selesai, lalu dinilai'],
           ['LLM tidak memanggil fungsi', 'Dianggap sah, lalu dinilai'],
         ]} />
       <p className="note" style={{ position: 'absolute', bottom: 24 }}>Seluruh biaya panggilan dihitung, termasuk panggilan ulang dan panggilan yang gagal.</p>

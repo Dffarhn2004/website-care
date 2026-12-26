@@ -41,7 +41,7 @@ export function Fungsi() {
         </div>
       </div>
       <p className="note" style={{ position: 'absolute', bottom: 0 }}>
-        Sistem agentik menyelesaikan pekerjaan melalui beberapa pemanggilan fungsi. Penelitian ini menguji satu langkah dasarnya.
+        Sistem agentik menyelesaikan pekerjaan melalui beberapa pemanggilan fungsi. Penelitian ini menguji satu langkah dasarnya. Pada slide berikutnya, fungsi juga disebut alat.
       </p>
     </Slide>
   )
@@ -50,41 +50,45 @@ export function Fungsi() {
 export function Biaya() {
   const [n, setN] = useState(100000)
   const luna = (n * (750 * 0.1 + 75 * 0.5)) / 1e6
-  const astra = luna * 100
+  const terra = luna * 10
+  const sol = luna * 20
+  const astra = luna * 80
   const Baris = ({ nama, c, v, w }: { nama: string; c: string; v: number; w: number }) => (
-    <div style={{ display: 'grid', gridTemplateColumns: '190px 1fr', alignItems: 'center', height: 74 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: '190px 1fr', alignItems: 'center', height: 58 }}>
       <b style={{ color: c }}>{nama}</b>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ width: w, height: 46, background: c, flex: 'none' }} />
+        <div style={{ width: w, height: 40, background: c, flex: 'none' }} />
         <b style={{ fontSize: 34 }}>US${nf(v, 2)}</b>
       </div>
     </div>
   )
   return (
-    <Slide sec={LB} title="Tarif GPT-6 Astra 100 kali tarif GPT-6 Luna"
-      src="Tarif standar OpenAI (developers.openai.com), diakses 18 Desember 2026. Asumsi perhitungan: 750 token masukan dan 75 token keluaran per tugas.">
-      <Tabel num w={['40%', '30%', '30%']} head={['Tarif per 1 juta token', 'Token masukan', 'Token keluaran']}
-        rows={[[<span className="cl">GPT-6 Luna</span>, 'US$0,10', 'US$0,50'], [<span className="ca">GPT-6 Astra</span>, 'US$10,00', 'US$50,00']]} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 24, margin: '58px 0 20px' }}>
+    <Slide sec={LB} title="Tarif Astra 80 kali tarif Luna"
+      src="Tarif standar pada daftar model utama OpenAI (developers.openai.com), diakses 26 Desember 2026. Asumsi perhitungan: 750 token masukan dan 75 token keluaran per tugas.">
+      <Tabel num style={{ ['--pad' as string]: '9px' }} w={['40%', '30%', '30%']} head={['Tarif per 1 juta token', 'Token masukan', 'Token keluaran']}
+        rows={[[<span className="cl">GPT-6 Luna</span>, 'US$0,10', 'US$0,50'], [<span className="ct">GPT-6.1 Terra</span>, 'US$1,00', 'US$5,00'], [<span className="cs">GPT-6.2 Sol</span>, 'US$2,00', 'US$10,00'], [<span className="ca">GPT-6.3 Astra</span>, 'US$8,00', 'US$40,00']]} />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 24, margin: '26px 0 8px' }}>
         <b>Perkiraan biaya untuk</b>
         <Opsi label="Jumlah tugas" value={n} set={setN} items={[[1000, '1.000 tugas'], [10000, '10.000 tugas'], [100000, '100.000 tugas']]} />
       </div>
-      <Baris nama="Luna" c="var(--luna)" v={luna} w={10} />
+      <Baris nama="Luna" c="var(--luna)" v={luna} w={12.5} />
+      <Baris nama="Terra" c="var(--terra)" v={terra} w={125} />
+      <Baris nama="Sol" c="var(--sol)" v={sol} w={250} />
       <Baris nama="Astra" c="var(--astra)" v={astra} w={1000} />
     </Slide>
   )
 }
 
-/** Empat tugas dihubungkan ke LLM yang dipilih. ke[i] = 0 untuk Luna, 1 untuk Astra. */
+/** Empat tugas dihubungkan ke LLM yang dipilih. ke[i] = 0 untuk Luna, 1 untuk Terra, 2 untuk Sol, 3 untuk Astra. */
 function Rute({ ke }: { ke: number[] }) {
-  const M = [['Luna', '#1B5FAA', 50], ['Astra', '#A94C08', 190]] as const
+  const M = [['Luna', '#1B5FAA', 28], ['Terra', '#6B3FA0', 89], ['Sol', '#5F6B1E', 150], ['Astra', '#A94C08', 211]] as const
   return (
     <svg width="420" height="240" role="img" aria-label={`Tugas 1 sampai 4 dikirim ke ${ke.map((k) => M[k][0]).join(', ')}`}>
       {ke.map((k, i) => {
         const y = 30 + i * 60
         return (
           <g key={i}>
-            <line x1="124" y1={y} x2="276" y2={M[k][2] + (i - 1.5) * 9} stroke={M[k][1]} strokeWidth="4" />
+            <line x1="124" y1={y} x2="276" y2={M[k][2] + (i - 1.5) * 7} stroke={M[k][1]} strokeWidth="4" />
             <rect x="0" y={y - 22} width="124" height="44" fill="#F2F4F7" />
             <text x="62" y={y + 8} textAnchor="middle" fontSize="23" fill="#16202E">Tugas {i + 1}</text>
           </g>
@@ -94,8 +98,8 @@ function Rute({ ke }: { ke: number[] }) {
         const on = ke.includes(j)
         return (
           <g key={n}>
-            <rect x="276" y={y - 36} width="130" height="72" fill={on ? c : '#fff'} stroke={on ? c : '#C6CED8'} strokeWidth="3" />
-            <text x="341" y={y + 10} textAnchor="middle" fontSize="28" fontWeight="600" fill={on ? '#fff' : '#4A5668'}>{n}</text>
+            <rect x="276" y={y - 25} width="130" height="50" fill={on ? c : '#fff'} stroke={on ? c : '#C6CED8'} strokeWidth="3" />
+            <text x="341" y={y + 10} textAnchor="middle" fontSize="26" fontWeight="600" fill={on ? '#fff' : '#4A5668'}>{n}</text>
           </g>
         )
       })}
@@ -105,9 +109,9 @@ function Rute({ ke }: { ke: number[] }) {
 
 export function Masalah() {
   const K: [string, number[], string, string][] = [
-    ['Semua tugas ke Astra', [1, 1, 1, 1], 'Tinggi untuk setiap tugas, termasuk tugas yang dapat diselesaikan Luna', 'Belum tentu berhasil pada semua tugas'],
+    ['Semua tugas ke Astra', [3, 3, 3, 3], 'Tinggi untuk setiap tugas, termasuk tugas yang mudah', 'Belum tentu berhasil pada semua tugas'],
     ['Semua tugas ke Luna', [0, 0, 0, 0], 'Rendah untuk setiap tugas', 'Gagal pada tugas yang tidak mampu diselesaikan Luna'],
-    ['LLM dipilih untuk setiap tugas', [0, 0, 1, 0], 'Tinggi hanya pada tugas yang dikirim ke Astra', 'Bergantung pada ketepatan pemilihan'],
+    ['LLM dipilih untuk setiap tugas', [0, 1, 3, 0], 'Lebih tinggi hanya pada tugas yang memerlukan LLM lebih mahal', 'Bergantung pada ketepatan pemilihan'],
   ]
   return (
     <Slide sec={LB} title="Memakai satu LLM untuk semua tugas memiliki kelemahan">
@@ -137,10 +141,10 @@ export function Rumusan() {
   )
   return (
     <Slide sec="Rumusan masalah dan tujuan" title="Penelitian ini menjawab dua pertanyaan">
-      <R k="RQ1" q="Bagaimana merancang model pemilihan LLM?"
-        t="merancang model pemilihan LLM dan mengevaluasi ketepatan prediksinya." />
-      <R k="RQ2" q="Apakah model tersebut lebih hemat biaya dan tetap andal dibandingkan strategi pemilihan LLM lain?"
-        t="menguji biaya dan keandalan model tersebut terhadap strategi pemilihan LLM lain." />
+      <R k="RQ1" q="Bagaimana merancang model pemilihan LLM berdasarkan karakteristik tugas?"
+        t="merancang model pemilihan LLM berdasarkan karakteristik tugas dan mengevaluasi ketepatan prediksinya." />
+      <R k="RQ2" q="Sejauh mana model tersebut dapat menghemat biaya dengan tetap menjaga keandalan dibandingkan strategi pemilihan LLM lain?"
+        t="mengukur penghematan biaya dan keandalan model tersebut terhadap strategi pemilihan LLM lain." />
       <p><b>Keandalan</b> adalah proporsi tugas yang diselesaikan dengan benar menurut penilai resmi BFCL V4.</p>
     </Slide>
   )
@@ -150,14 +154,15 @@ const PT = 'Penelitian terdahulu'
 
 export function Terdahulu() {
   return (
-    <Slide sec={PT} title="Penelitian terdahulu memilih LLM berdasarkan teks permintaan"
-      src="Ding dkk. (2024); Ong dkk. (2024); Agarwal dkk. (2026).">
-      <Tabel hl={3} w={['23%', '37%', '40%']} head={['Penelitian', 'Masukan untuk memilih model', 'Ciri hitungan yang ditambahkan']}
+    <Slide sec={PT} title="Data masukan router pada penelitian terdahulu"
+      src="Ding dkk. (2024); Ong dkk. (2024); Agarwal dkk. (2026); Zhao dkk. (2026).">
+      <Tabel hl={4} w={['29%', '34%', '37%']} head={['Penelitian', 'Masukan', 'Fitur tambahan selain teks']}
         rows={[
-          ['Hybrid LLM', 'Teks permintaan', 'Tidak ada'],
-          ['RouteLLM', 'Teks permintaan', 'Tidak ada'],
-          ['Switchcraft', 'Teks permintaan, nama fungsi dan parameter, riwayat percakapan', 'Panjang teks, jumlah alat, jumlah giliran'],
-          ['Penelitian ini (CARE)', 'Teks permintaan dan definisi alat', 'Rincian parameter, kedalaman skema, dan kemiripan instruksi dengan alat'],
+          ['Hybrid LLM (memilih LLM)', 'Teks permintaan', 'Tidak ada'],
+          ['RouteLLM (memilih LLM)', 'Teks permintaan', 'Tidak ada'],
+          ['Switchcraft (memilih LLM)', 'Teks permintaan, nama fungsi dan parameter, riwayat percakapan', 'Panjang teks, jumlah alat, jumlah giliran'],
+          ['Zhao dkk. (memilih alat)', 'Permintaan dan definisi alat', 'Kecocokan permintaan dengan alat dan bentuk skema'],
+          ['CARE (memilih LLM)', 'Teks permintaan dan definisi alat', 'Fitur Zhao dkk., panjang permintaan, dan kedalaman skema'],
         ]} />
     </Slide>
   )
@@ -165,15 +170,17 @@ export function Terdahulu() {
 
 export function Tambahan() {
   return (
-    <Slide sec={PT} title="Fitur yang ditambahkan pada penelitian ini dan alasannya">
-      <Tabel w={['40%', '60%']} head={['Fitur tambahan', 'Alasan ditambahkan']}
+    <Slide sec={PT} title="CARE memakai 11 fitur yang mengacu pada penelitian terdahulu"
+      src="Zhao dkk. (2026); Agarwal dkk. (2026); Yu dkk. (2026); Ong dkk. (2024); Ding dkk. (2024).">
+      <Tabel w={['32%', '68%']} head={['Acuan', 'Fitur yang dipakai']}
         rows={[
-          ['Jumlah parameter dan parameter wajib', 'Semakin banyak parameter, semakin banyak nilai yang dapat salah diisi'],
-          ['Tipe parameter, enum, dan kedalaman skema', 'Menunjukkan aturan pengisian yang tidak terlihat dari nama parameter'],
-          ['Kemiripan instruksi dengan alat', 'Menunjukkan apakah ada alat yang sesuai, atau beberapa alat yang mirip'],
+          ['Zhao dkk. (7 fitur)', 'Jumlah alat, jumlah parameter, rasio parameter wajib, panjang deskripsi alat, kecocokan nama alat, kecocokan nama parameter, kemiripan permintaan dengan deskripsi alat'],
+          ['Switchcraft (2 fitur)', 'Panjang permintaan dan makna definisi alat'],
+          ['ParamBench (1 fitur)', 'Kedalaman skema'],
+          ['RouteLLM dan Hybrid LLM (1 fitur)', 'Makna permintaan'],
         ]} />
       <p className="note" style={{ position: 'absolute', bottom: 24 }}>
-        Alasan tersebut masih dugaan. Manfaatnya diuji dengan membandingkan hasil <b>tanpa</b> dan <b>dengan</b> fitur tambahan.
+        Zhao dkk. memakai fitur tersebut untuk memilih alat, bukan LLM. Karena itu, manfaatnya diuji dengan membandingkan fitur struktural saja, fitur semantik saja, dan gabungan keduanya.
       </p>
     </Slide>
   )

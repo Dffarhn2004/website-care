@@ -1,6 +1,6 @@
 /* Sistem visual: lembar teknis. Warna hanya dipakai untuk membedakan dua model. */
 :root{--ink:#16202E;--ink2:#4A5668;--line:#C6CED8;--wash:#F2F4F7;--navy:#12294B;
---luna:#1B5FAA;--lunaL:#E3EDF8;--astra:#A94C08;--astraL:#FBEADB;--ok:#1C7147;--okL:#E1F1E8;--bad:#AE2A20;--badL:#F9E4E1}
+--luna:#1B5FAA;--lunaL:#E3EDF8;--terra:#6B3FA0;--terraL:#EFE7F8;--sol:#5F6B1E;--solL:#EEF1DC;--astra:#A94C08;--astraL:#FBEADB;--ok:#1C7147;--okL:#E1F1E8;--bad:#AE2A20;--badL:#F9E4E1}
 *{box-sizing:border-box;margin:0;padding:0}
 .s{position:relative;width:1600px;height:900px;overflow:hidden;background:#fff;color:var(--ink);
  font-family:'Segoe UI',system-ui,Calibri,sans-serif;font-size:28px;line-height:1.35}
@@ -11,13 +11,13 @@
 .s b,.s strong{font-weight:600}
 .mono{font-family:Consolas,'Cascadia Mono',monospace}
 .mut{color:var(--ink2)}
-.cl{color:var(--luna);font-weight:600}.ca{color:var(--astra);font-weight:600}
+.cl{color:var(--luna);font-weight:600}.ct{color:var(--terra);font-weight:600}.cs{color:var(--sol);font-weight:600}.ca{color:var(--astra);font-weight:600}
 .ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
 .lab{font-size:22px;color:var(--ink2);margin-bottom:8px}
 
 table.tb{border-collapse:collapse;width:100%;font-size:27px;line-height:1.32}
 .tb th{text-align:left;font-weight:600;font-size:23px;color:var(--ink2);padding:0 22px 12px 0;border-bottom:3px solid var(--ink);vertical-align:bottom}
-.tb td{padding:17px 22px 17px 0;border-bottom:1.5px solid var(--line);vertical-align:top}
+.tb td{padding:var(--pad,17px) 22px var(--pad,17px) 0;border-bottom:1.5px solid var(--line);vertical-align:top}
 .tb td:first-child{font-weight:600}
 .tb tr.hl td{background:var(--lunaL)}
 .tb tr.hl td:first-child{box-shadow:-18px 0 0 var(--lunaL)}
