@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { nf, Opsi, Panah, Slide, Tabel } from './kit'
+import type { ReactNode } from 'react'
+import { nf, Panah, Slide, Tabel } from './kit'
 
 const LB = 'Latar belakang'
 
@@ -21,60 +21,101 @@ export function Judul() {
   )
 }
 
+/** Satu kalimat besar di bawah isi slide. */
+const Inti = ({ children }: { children: ReactNode }) => (
+  <p className="note" style={{ position: 'absolute', bottom: 20, fontSize: 36, right: 0 }}>{children}</p>
+)
+
+const Kotak = ({ label, children, bg }: { label: string; children: ReactNode; bg?: string }) => (
+  <div style={{ background: bg ?? 'var(--wash)', padding: '34px 38px', minHeight: 230 }}>
+    <div className="lab">{label}</div>
+    <div style={{ fontSize: 38, lineHeight: 1.35 }}>{children}</div>
+  </div>
+)
+
+export function Agentik() {
+  return (
+    <Slide sec={LB} title="LLM agentik: tidak hanya menjawab, tetapi juga mengerjakan">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, marginTop: 50 }}>
+        <Kotak label="LLM biasa">Ditanya, lalu <b>menjawab</b>.<br /><br />“Museum biasanya buka dari pagi sampai sore.”</Kotak>
+        <Kotak label="LLM agentik" bg="var(--okL)">Diminta, lalu <b>mengerjakan</b>.<br /><br />Mengecek jam buka Museum Louvre dengan alat, lalu melaporkan hasilnya.</Kotak>
+      </div>
+      <Inti>LLM (<i>large language model</i>) adalah mesin di balik AI seperti ChatGPT.</Inti>
+    </Slide>
+  )
+}
+
+export function Langkah() {
+  const L = ['Memikirkan langkahnya', 'Memilih alat', 'Memakai alat', 'Membaca hasilnya']
+  return (
+    <Slide sec={LB} title="LLM agentik bekerja langkah demi langkah" src="Yao dkk. (2023).">
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 90 }}>
+        {L.map((t, i) => (
+          <div key={t} style={{ display: 'contents' }}>
+            <div style={{ background: i === 1 || i === 2 ? 'var(--okL)' : 'var(--wash)', width: 270, height: 180, display: 'grid', placeItems: 'center', textAlign: 'center', padding: 20, fontSize: 36, lineHeight: 1.3 }}>{t}</div>
+            {i < 3 && <Panah w={70} />}
+          </div>
+        ))}
+      </div>
+      <p style={{ textAlign: 'center', marginTop: 50, fontSize: 36 }}>↺ diulang sampai pekerjaannya selesai</p>
+      <Inti>Kalau satu langkah salah, langkah berikutnya bisa ikut salah.</Inti>
+    </Slide>
+  )
+}
+
 export function Fungsi() {
   return (
-    <Slide sec={LB} title="Pemanggilan fungsi: LLM memilih fungsi dan mengisi parameter" src="Contoh: tugas simple_python_0 pada BFCL V4.">
-      <div style={{ display: 'grid', gridTemplateColumns: '560px 1fr 560px', alignItems: 'center' }}>
-        <div>
-          <div className="lab">Permintaan pengguna</div>
-          <div className="code" style={{ fontFamily: 'inherit', fontSize: 27 }}>“Find the area of a triangle with a base of 10 units and height of 5 units.”</div>
-          <div className="lab" style={{ marginTop: 26 }}>Fungsi yang tersedia</div>
-          <div className="code">{'calculate_triangle_area(\n  base: integer, wajib\n  height: integer, wajib\n  unit: string, opsional\n)'}</div>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
-          <Panah w={62} /><b style={{ fontSize: 34 }}>LLM</b><Panah w={62} />
-        </div>
-        <div>
-          <div className="lab">Panggilan fungsi yang dihasilkan</div>
-          <div className="code" style={{ fontSize: 29, background: 'var(--okL)' }}>{'calculate_triangle_area(\n  base = 10,\n  height = 5\n)'}</div>
-          <p style={{ marginTop: 26 }}>Hasil dinilai <b>benar</b> jika fungsi dan nilai parameternya sesuai.</p>
-        </div>
+    <Slide sec={LB} title="Penelitian ini melihat satu langkahnya: memakai alat">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 100px 1fr 100px 1fr', alignItems: 'center', marginTop: 50 }}>
+        <Kotak label="1. Membaca permintaan">Jam buka Museum Louvre di Paris</Kotak>
+        <div style={{ display: 'flex', justifyContent: 'center' }}><Panah w={70} /></div>
+        <Kotak label="2. Memilih alat">Pencari jam buka museum</Kotak>
+        <div style={{ display: 'flex', justifyContent: 'center' }}><Panah w={70} /></div>
+        <Kotak label="3. Mengisi isiannya" bg="var(--okL)">museum = Louvre<br />lokasi = Paris</Kotak>
       </div>
-      <p className="note" style={{ position: 'absolute', bottom: 0 }}>
-        Sistem agentik menyelesaikan pekerjaan melalui beberapa pemanggilan fungsi. Penelitian ini menguji satu langkah dasarnya. Pada slide berikutnya, fungsi juga disebut alat.
-      </p>
+      <Inti>Kalau alat dan isiannya benar, tugasnya <b>berhasil</b>.</Inti>
+    </Slide>
+  )
+}
+
+const LLM4 = [
+  ['Luna', 'var(--luna)', 1, 'Paling murah'],
+  ['Terra', 'var(--terra)', 10, ''],
+  ['Sol', 'var(--sol)', 20, ''],
+  ['Astra', 'var(--astra)', 80, 'Paling mahal'],
+] as const
+
+export function Pilihan() {
+  return (
+    <Slide sec={LB} title="LLM-nya ada beberapa, dan harganya berbeda" src="GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, dan GPT-6.3 Astra. Tarif standar OpenAI, diakses 26 Desember 2026.">
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 36, marginTop: 50 }}>
+        {LLM4.map(([n, c, k, ket]) => (
+          <div key={n} style={{ borderTop: `8px solid ${c}`, paddingTop: 24 }}>
+            <p style={{ fontSize: 40, color: c }}><b>{n}</b></p>
+            <p style={{ fontSize: 92, fontWeight: 600, lineHeight: 1.2 }}>{k}×</p>
+            <p className="mut">{ket || '\u00a0'}</p>
+          </div>
+        ))}
+      </div>
+      <Inti>Angka di atas adalah harga dibandingkan Luna.</Inti>
     </Slide>
   )
 }
 
 export function Biaya() {
-  const [n, setN] = useState(100000)
-  const luna = (n * (750 * 0.1 + 75 * 0.5)) / 1e6
-  const terra = luna * 10
-  const sol = luna * 20
-  const astra = luna * 80
-  const Baris = ({ nama, c, v, w }: { nama: string; c: string; v: number; w: number }) => (
-    <div style={{ display: 'grid', gridTemplateColumns: '190px 1fr', alignItems: 'center', height: 58 }}>
-      <b style={{ color: c }}>{nama}</b>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ width: w, height: 40, background: c, flex: 'none' }} />
-        <b style={{ fontSize: 34 }}>US${nf(v, 2)}</b>
-      </div>
-    </div>
-  )
   return (
-    <Slide sec={LB} title="Tarif Astra 80 kali tarif Luna"
-      src="Tarif standar pada daftar model utama OpenAI (developers.openai.com), diakses 26 Desember 2026. Asumsi perhitungan: 750 token masukan dan 75 token keluaran per tugas.">
-      <Tabel num style={{ ['--pad' as string]: '9px' }} w={['40%', '30%', '30%']} head={['Tarif per 1 juta token', 'Token masukan', 'Token keluaran']}
-        rows={[[<span className="cl">GPT-6 Luna</span>, 'US$0,10', 'US$0,50'], [<span className="ct">GPT-6.1 Terra</span>, 'US$1,00', 'US$5,00'], [<span className="cs">GPT-6.2 Sol</span>, 'US$2,00', 'US$10,00'], [<span className="ca">GPT-6.3 Astra</span>, 'US$8,00', 'US$40,00']]} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 24, margin: '26px 0 8px' }}>
-        <b>Perkiraan biaya untuk</b>
-        <Opsi label="Jumlah tugas" value={n} set={setN} items={[[1000, '1.000 tugas'], [10000, '10.000 tugas'], [100000, '100.000 tugas']]} />
+    <Slide sec={LB} title="Kalau tugasnya banyak, selisih biayanya besar" src="Perkiraan untuk 100.000 tugas, dengan asumsi 750 token masukan dan 75 token keluaran per tugas.">
+      <div style={{ marginTop: 40 }}>
+        {LLM4.map(([n, c, k]) => (
+          <div key={n} style={{ display: 'grid', gridTemplateColumns: '190px 1fr', alignItems: 'center', height: 100 }}>
+            <b style={{ color: c, fontSize: 40 }}>{n}</b>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+              <div style={{ width: k * 12.5, height: 62, background: c, flex: 'none' }} />
+              <b style={{ fontSize: 42 }}>US${nf(11.25 * k, 0)}</b>
+            </div>
+          </div>
+        ))}
       </div>
-      <Baris nama="Luna" c="var(--luna)" v={luna} w={12.5} />
-      <Baris nama="Terra" c="var(--terra)" v={terra} w={125} />
-      <Baris nama="Sol" c="var(--sol)" v={sol} w={250} />
-      <Baris nama="Astra" c="var(--astra)" v={astra} w={1000} />
     </Slide>
   )
 }
@@ -107,45 +148,72 @@ function Rute({ ke }: { ke: number[] }) {
   )
 }
 
-export function Masalah() {
-  const K: [string, number[], string, string][] = [
-    ['Semua tugas ke Astra', [3, 3, 3, 3], 'Tinggi untuk setiap tugas, termasuk tugas yang mudah', 'Belum tentu berhasil pada semua tugas'],
-    ['Semua tugas ke Luna', [0, 0, 0, 0], 'Rendah untuk setiap tugas', 'Gagal pada tugas yang tidak mampu diselesaikan Luna'],
-    ['LLM dipilih untuk setiap tugas', [0, 1, 3, 0], 'Lebih tinggi hanya pada tugas yang memerlukan LLM lebih mahal', 'Bergantung pada ketepatan pemilihan'],
-  ]
+function SatuCara({ title, ke, a, b, inti }: { title: string; ke: number[]; a: string; b: string; inti: ReactNode }) {
   return (
-    <Slide sec={LB} title="Memakai satu LLM untuk semua tugas memiliki kelemahan">
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', columnGap: 46 }}>
-        {K.map(([j, ke, b, h], i) => (
-          <div key={j} style={{ borderTop: `6px solid ${i === 2 ? 'var(--ink)' : 'var(--line)'}`, paddingTop: 16 }}>
-            <p style={{ fontSize: 30, marginBottom: 22 }}><b>{j}</b></p>
-            <Rute ke={ke} />
-            <p style={{ marginTop: 22, fontSize: 26, minHeight: 106 }}><span className="mut">Biaya:</span> {b}</p>
-            <p style={{ fontSize: 26 }}><span className="mut">Hasil:</span> {h}</p>
-          </div>
-        ))}
+    <Slide sec={LB} title={title} src="Gambar ini hanya ilustrasi.">
+      <div style={{ display: 'grid', gridTemplateColumns: '620px 1fr', gap: 90, alignItems: 'center', marginTop: 20 }}>
+        <div style={{ height: 360 }}><div style={{ transform: 'scale(1.45)', transformOrigin: 'left top' }}><Rute ke={ke} /></div></div>
+        <div style={{ fontSize: 42, lineHeight: 1.4 }}><p style={{ marginBottom: 30 }}>{a}</p><p>{b}</p></div>
       </div>
-      <p className="note" style={{ position: 'absolute', bottom: -28 }}>
-        Kesulitannya: LLM harus dipilih <b>sebelum</b> tugas dijalankan, ketika hasilnya belum diketahui.
-      </p>
+      <Inti>{inti}</Inti>
+    </Slide>
+  )
+}
+
+export const SemuaMahal = () => (
+  <SatuCara title="Cara 1: semua tugas ke yang paling mahal" ke={[3, 3, 3, 3]} a="Tugas yang mudah pun dikerjakan Astra." b="Padahal LLM yang lebih murah mungkin sudah bisa." inti={<>Akibatnya <b>boros</b>.</>} />
+)
+
+export const SemuaMurah = () => (
+  <SatuCara title="Cara 2: semua tugas ke yang paling murah" ke={[0, 0, 0, 0]} a="Biayanya rendah." b="Tetapi ada tugas yang tidak bisa dikerjakan Luna." inti={<>Akibatnya sebagian tugas <b>gagal</b>.</>} />
+)
+
+export const PerTugas = () => (
+  <SatuCara title="Cara 3: dipilih sesuai tugasnya" ke={[0, 1, 3, 0]} a="Tugas mudah cukup ke yang murah." b="Yang sulit baru ke yang lebih mahal." inti={<>Inilah yang ingin dilakukan penelitian ini.</>} />
+)
+
+export function Sulit() {
+  return (
+    <Slide sec={LB} title="Sulitnya: harus memilih sebelum tahu hasilnya">
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 130px 1fr 130px 1fr', alignItems: 'center', marginTop: 60 }}>
+        <Kotak label="Ada tugas">Cek jam buka Museum Louvre</Kotak>
+        <div style={{ display: 'flex', justifyContent: 'center' }}><Panah w={90} /></div>
+        <Kotak label="Pilih LLM sekarang" bg="var(--lunaL)">Luna? Terra?<br />Sol? Astra?</Kotak>
+        <div style={{ display: 'flex', justifyContent: 'center' }}><Panah w={90} /></div>
+        <Kotak label="Hasilnya">Baru diketahui setelah dikerjakan</Kotak>
+      </div>
     </Slide>
   )
 }
 
 export function Rumusan() {
-  const R = ({ k, q, t }: { k: string; q: string; t: string }) => (
-    <div style={{ display: 'grid', gridTemplateColumns: '130px 1fr', padding: '0 0 30px', marginBottom: 30, borderBottom: '1.5px solid var(--line)' }}>
-      <b style={{ fontSize: 40, lineHeight: 1.15 }}>{k}</b>
-      <div><div style={{ fontSize: 35, lineHeight: 1.28 }}>{q}</div><div className="mut" style={{ marginTop: 12 }}>Tujuan: {t}</div></div>
+  return (
+    <Slide sec="Rumusan masalah dan tujuan" title="Jadi, ini masalahnya">
+      <div style={{ fontSize: 44, lineHeight: 1.4, marginTop: 30 }}>
+        <p style={{ marginBottom: 30 }}>LLM yang mahal membuat biaya <b>boros</b>.</p>
+        <p style={{ marginBottom: 30 }}>LLM yang murah dapat <b>gagal</b> pada sebagian tugas.</p>
+        <p>LLM harus dipilih <b>sebelum</b> tugas dijalankan.</p>
+      </div>
+      <p className="note" style={{ position: 'absolute', bottom: 24, fontSize: 38 }}>
+        Karena itu, diperlukan model pemilihan LLM yang dapat <b>menghemat biaya tanpa mengorbankan keberhasilan tugas</b>.
+      </p>
+    </Slide>
+  )
+}
+
+export function Tujuan() {
+  const T = ({ k, a, t }: { k: string; a: string; t: string }) => (
+    <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', padding: '40px 0', borderTop: '2px solid var(--line)' }}>
+      <b style={{ fontSize: 44 }}>{k}</b>
+      <div><p style={{ fontSize: 44 }}><b>{a}</b></p><p className="mut" style={{ marginTop: 14 }}>{t}</p></div>
     </div>
   )
   return (
-    <Slide sec="Rumusan masalah dan tujuan" title="Penelitian ini menjawab dua pertanyaan">
-      <R k="RQ1" q="Bagaimana merancang model pemilihan LLM berdasarkan karakteristik tugas?"
-        t="merancang model pemilihan LLM berdasarkan karakteristik tugas dan mengevaluasi ketepatan prediksinya." />
-      <R k="RQ2" q="Sejauh mana model tersebut dapat menghemat biaya dengan tetap menjaga keandalan dibandingkan strategi pemilihan LLM lain?"
-        t="mengukur penghematan biaya dan keandalan model tersebut terhadap strategi pemilihan LLM lain." />
-      <p><b>Keandalan</b> adalah proporsi tugas yang diselesaikan dengan benar menurut penilai resmi BFCL V4.</p>
+    <Slide sec="Rumusan masalah dan tujuan" title="Ada dua tujuan">
+      <div style={{ marginTop: 30 }}>
+        <T k="RQ1" a="Membuat pemilihnya" t="Merancang model pemilihan LLM berdasarkan karakteristik tugas dan mengevaluasi ketepatan prediksinya." />
+        <T k="RQ2" a="Mengukur hematnya" t="Mengukur penghematan biaya dengan tetap menjaga keandalan, dibandingkan strategi pemilihan LLM lain." />
+      </div>
     </Slide>
   )
 }
@@ -154,7 +222,7 @@ const PT = 'Penelitian terdahulu'
 
 export function Terdahulu() {
   return (
-    <Slide sec={PT} title="Data masukan router pada penelitian terdahulu"
+    <Slide sec={PT} title="Penelitian lain yang mirip"
       src="Ding dkk. (2024); Ong dkk. (2024); Agarwal dkk. (2026); Zhao dkk. (2026).">
       <Tabel hl={4} w={['29%', '34%', '37%']} head={['Penelitian', 'Masukan', 'Fitur tambahan selain teks']}
         rows={[
@@ -170,7 +238,7 @@ export function Terdahulu() {
 
 export function Tambahan() {
   return (
-    <Slide sec={PT} title="CARE memakai 11 fitur yang mengacu pada penelitian terdahulu"
+    <Slide sec="Metode" title="11 fitur yang dipakai dan acuannya"
       src="Zhao dkk. (2026); Agarwal dkk. (2026); Yu dkk. (2026); Ong dkk. (2024); Ding dkk. (2024).">
       <Tabel w={['32%', '68%']} head={['Acuan', 'Fitur yang dipakai']}
         rows={[

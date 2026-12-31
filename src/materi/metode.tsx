@@ -12,7 +12,7 @@ export function Tahapan() {
     ['Menguji', 'Membandingkan CARE dengan strategi pembanding', 'Macro-F1, keandalan, dan biaya'],
   ]
   return (
-    <Slide sec={M} title="Penelitian dilakukan dalam lima langkah">
+    <Slide sec={M} title="Penelitian ini dilakukan dalam lima langkah">
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', columnGap: 28, marginTop: 30 }}>
         {T.map(([a, b, c], i) => (
           <div key={a} style={{ display: 'grid', gridTemplateRows: '84px 84px 230px auto' }}>
@@ -38,7 +38,7 @@ export function Dataset() {
     ['Web search', 100, false],
   ]
   return (
-    <Slide sec={M} title="Data berasal dari 3.641 tugas single-turn pada BFCL V4"
+    <Slide sec={M} title="Datanya diambil dari BFCL V4"
       src="BFCL: Berkeley Function Calling Leaderboard. Jumlah dihitung dari repositori ShishirPatil/gorilla, commit 6ea57973; total 4.696 tugas pada 19 kategori berskor.">
       <div className="lab">Jumlah tugas</div>
       {D.map(([n, v, on]) => (
@@ -66,7 +66,7 @@ export function SingleTurn() {
     </div>
   )
   return (
-    <Slide sec={M} title="Single-turn berarti satu permintaan dan satu respons model" src="Percakapan pada slide ini adalah contoh ilustrasi, bukan data BFCL.">
+    <Slide sec={M} title="Yang dipakai hanya tugas sekali jawab (single-turn)" src="Percakapan pada slide ini adalah contoh ilustrasi, bukan data BFCL.">
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 72 }}>
         <div>
           <p style={{ fontSize: 32, marginBottom: 20 }}><b>Single-turn</b> <span className="ok">(dipakai)</span></p>
@@ -93,7 +93,7 @@ export function Label() {
     <div style={{ background: bg, color: c, padding: '18px 20px', fontWeight: 600, textAlign: 'center' }}>{children}</div>
   )
   return (
-    <Slide sec={M} title="Setiap tugas dijalankan pada empat LLM, lalu dinilai lulus atau gagal">
+    <Slide sec={M} title="Setiap LLM mengerjakan semua tugas, lalu dinilai">
       <div style={{ display: 'grid', gridTemplateColumns: '330px 90px 270px 90px 290px 90px 1fr', rowGap: 20, alignItems: 'center' }}>
         <div style={{ gridRow: '1 / 5', alignSelf: 'stretch', alignContent: 'center', background: 'var(--wash)', padding: '34px 26px' }}><b>Satu tugas</b><br />permintaan pengguna dan definisi fungsi</div>
         <Panah /><K bg="var(--lunaL)" c="var(--luna)">GPT-6 Luna</K><Panah />
@@ -115,20 +115,60 @@ export function Label() {
 }
 
 export function Fitur() {
+  const K = ({ n, t, c }: { n: string; t: string; c: string }) => (
+    <div style={{ background: c, padding: '30px 34px' }}>
+      <p style={{ fontSize: 42 }}><b>{n}</b></p>
+      <p style={{ fontSize: 30, marginTop: 8 }}>{t}</p>
+    </div>
+  )
   return (
-    <Slide sec={M} title="Permintaan dan definisi alat diubah menjadi 11 fitur"
-      src="Contoh nilai dari tiga tugas BFCL V4. Rasio wajib = parameter wajib dibagi jumlah parameter. Encoder: multilingual-e5-small (Wang dkk., 2024). Penggunaan embedding untuk memilih model mengacu pada RouteLLM (Ong dkk., 2024).">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, marginBottom: 40 }}>
-        <div><p style={{ fontSize: 32 }}><b>8 fitur struktural</b></p><p>Ciri yang dapat dihitung langsung, seperti jumlah alat, jumlah parameter, kedalaman skema, dan panjang permintaan.</p></div>
-        <div><p style={{ fontSize: 32 }}><b>3 fitur semantik</b></p><p>Makna permintaan dan makna alat dalam bentuk vektor angka (embedding), serta kemiripan antara permintaan dan deskripsi alat.</p></div>
+    <Slide sec={M} title="Dari setiap tugas diambil 11 fitur" src="Contoh: tugas simple_python_276 pada BFCL V4.">
+      <div style={{ display: 'grid', gridTemplateColumns: '560px 150px 1fr', alignItems: 'center', marginTop: 50 }}>
+        <div style={{ border: '3px solid var(--ink)', padding: '34px 36px' }}>
+          <div className="lab">Satu tugas</div>
+          <p style={{ fontSize: 36 }}>“Get the working hours of Louvre Museum in Paris.”</p>
+          <p className="mut" style={{ marginTop: 20 }}>Alat: pencari jam buka museum</p>
+        </div>
+        <div style={{ display: 'flex', justifyContent: 'center' }}><Panah w={100} /></div>
+        <div style={{ display: 'grid', rowGap: 28 }}>
+          <K n="8 fitur struktural" t="Bentuk tugas yang bisa dihitung, misalnya jumlah alat." c="var(--wash)" />
+          <K n="3 fitur semantik" t="Makna kalimat permintaan dan alatnya." c="var(--okL)" />
+        </div>
       </div>
-      <div className="lab">Contoh fitur struktural</div>
-      <Tabel num w={['36%', '16%', '17%', '16%', '15%']} head={['Tugas', 'Jumlah alat', 'Jumlah parameter', 'Rasio wajib', 'Jumlah kata']}
+    </Slide>
+  )
+}
+
+export function Struktural() {
+  return (
+    <Slide sec={M} title="8 fitur struktural" src="Nilai untuk soal museum: “Get the working hours of Louvre Museum in Paris.” Kata dianggap cocok bila sama persis.">
+      <Tabel style={{ fontSize: 30, ['--pad' as string]: '12px' }} w={['40%', '42%', '18%']} head={['Fitur', 'Yang dihitung', 'Soal museum']}
         rows={[
-          ['Menghitung luas segitiga', 1, 3, '0,67', 17],
-          ['Mencari ukuran dan sifat segitiga', 2, 9, '0,44', 25],
-          ['Mengecek cuaca Shanghai', 4, 9, '0,67', 14],
+          ['Panjang permintaan', 'Jumlah kata', '9'],
+          ['Jumlah alat', 'Alat yang tersedia', '1'],
+          ['Jumlah parameter', 'Isian pada semua alat', '3'],
+          ['Rasio parameter wajib', 'Isian wajib dibagi semua isian', '0,67'],
+          ['Panjang deskripsi alat', 'Jumlah karakter', '57'],
+          ['Kecocokan nama alat', 'Kata nama alat yang ada di permintaan', '1,00'],
+          ['Kecocokan nama parameter', 'Kata nama isian yang ada di permintaan', '0,33'],
+          ['Kedalaman skema', 'Tingkat isian bersarang', '1'],
         ]} />
+    </Slide>
+  )
+}
+
+export function Semantik() {
+  return (
+    <Slide sec={M} title="3 fitur semantik" src="Encoder: multilingual-e5-small (Wang dkk., 2024). Penggunaan embedding untuk memilih model mengacu pada RouteLLM (Ong dkk., 2024).">
+      <Tabel style={{ marginTop: 20 }} w={['38%', '42%', '20%']} head={['Fitur', 'Artinya', 'Bentuknya']}
+        rows={[
+          ['Vektor permintaan', 'Makna kalimat permintaan', '384 angka'],
+          ['Vektor alat', 'Makna definisi alat', '384 angka'],
+          ['Kemiripan', 'Seberapa dekat permintaan dengan deskripsi alat', '1 angka'],
+        ]} />
+      <p className="note" style={{ position: 'absolute', bottom: 24 }}>
+        Makna teks diubah menjadi deretan angka (<i>embedding</i>). Teks yang maksudnya mirip menghasilkan angka yang berdekatan.
+      </p>
     </Slide>
   )
 }
@@ -140,7 +180,7 @@ export function Peluang() {
       <text x={x(p) + (a === 'end' ? 11 : -11)} y={y - 12} textAnchor={a} fontSize="26" fontWeight="600" fill={c}>{t}</text></g>
   )
   return (
-    <Slide sec={M} title="Peluang berhasil dikalibrasi, lalu dihitung batas bawahnya" src="Angka pada slide ini adalah contoh ilustrasi untuk satu tugas dan satu LLM.">
+    <Slide sec={M} title="Menghitung peluang berhasil tiap LLM" src="Contoh ilustrasi: soal museum yang dikerjakan Luna. Angkanya bukan hasil penelitian.">
       <Tabel w={['28%', '56%', '16%']} head={['Tahap', 'Penjelasan', 'Contoh']}
         rows={[
           ['Peluang awal', 'Keluaran estimator (Logistic Regression, Random Forest, atau CatBoost)', '0,90'],
@@ -189,8 +229,8 @@ export function Aturan() {
     ['Tidak ada yang layak', 'Pilih batas bawah tertinggi; jika selisihnya di bawah 0,01, pilih yang termurah'],
   ]
   return (
-    <Slide sec={M} title="CARE memilih LLM termurah yang layak untuk setiap tugas" src="Nilai dapat diubah dan hanya contoh ilustrasi. Ambang λ pada penelitian ditetapkan dari data calibration, sebelum final test.">
-      <p style={{ marginBottom: 24 }}><b>Layak</b> berarti batas bawah peluang berhasil lebih besar atau sama dengan ambang λ.</p>
+    <Slide sec={M} title="LLM termurah yang layak akan dipilih" src="Nilai dapat diubah dan hanya contoh ilustrasi. Ambang λ pada penelitian ditetapkan dari data calibration, sebelum final test.">
+      <p style={{ marginBottom: 24 }}>CARE memilih LLM termurah yang layak. <b>Layak</b> berarti batas bawah peluang berhasil lebih besar atau sama dengan ambang λ.</p>
       <div style={{ display: 'grid', gridTemplateColumns: '690px 1fr', gap: 72 }}>
         <div>
           <div className="lab">Batas bawah peluang berhasil</div>
@@ -205,7 +245,7 @@ export function Aturan() {
           <Tabel w={['46%', '54%']} hl={r} head={['Kondisi', 'Keputusan']} rows={A} />
         </div>
       </div>
-      <p style={{ position: 'absolute', bottom: 18, fontSize: 42 }} aria-live="polite">Tugas ini dijalankan pada <span className={pilih === 'Luna' ? 'cl' : pilih === 'Terra' ? 'ct' : pilih === 'Sol' ? 'cs' : 'ca'}>{pilih}</span>.</p>
+      <p style={{ position: 'absolute', bottom: 18, fontSize: 42 }} aria-live="polite">Soal museum ini dikerjakan <span className={pilih === 'Luna' ? 'cl' : pilih === 'Terra' ? 'ct' : pilih === 'Sol' ? 'cs' : 'ca'}>{pilih}</span>.</p>
     </Slide>
   )
 }
@@ -217,7 +257,7 @@ export function Pembagian() {
     ['Final test', 727, 20, '#5B6675', 'Menguji hasil akhir; dipakai satu kali setelah semua aturan ditetapkan'],
   ]
   return (
-    <Slide sec={M} title="Data dibagi menjadi training, calibration, dan final test">
+    <Slide sec={M} title="Datanya dibagi menjadi tiga bagian">
       <div style={{ display: 'flex', gap: 6 }}>
         {D.map(([n, v, p, c]) => (
           <div key={n} style={{ width: `${(v / 3641) * 100}%` }}>
@@ -235,7 +275,7 @@ export function Pembagian() {
 
 export function PilihLLM() {
   return (
-    <Slide sec={M} title="Penelitian memakai empat model utama OpenAI"
+    <Slide sec={M} title="Empat LLM yang dipakai"
       src="Tarif standar pada daftar model utama OpenAI (developers.openai.com), diakses 26 Desember 2026. Versinya berbeda karena yang dipakai adalah versi yang tercantum pada tanggal tersebut.">
       <Tabel w={['18%', '15%', '15%', '52%']} head={['LLM', 'Token masukan', 'Token keluaran', 'Perbandingan tarif']}
         rows={[
@@ -254,10 +294,10 @@ export function PilihLLM() {
 
 export function Ambang() {
   return (
-    <Slide sec={M} title="Ambang λ dipilih dari empat calon pada data calibration"
+    <Slide sec={M} title="Menentukan batas peluang yang cukup"
       src="Rentang calon adalah pilihan rancangan. Di bawah 0,80, peluang gagal dapat melebihi satu dari lima tugas. Di atas 0,95, ambang diperkirakan sulit dipenuhi.">
       <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginBottom: 34 }}>
-        <b style={{ marginRight: 14 }}>Calon ambang</b>
+        <b style={{ marginRight: 14 }}>Calon ambang λ</b>
         {['0,80', '0,85', '0,90', '0,95'].map((v) => <span key={v} style={{ border: '2px solid var(--ink)', padding: '8px 26px', fontSize: 32, fontWeight: 600 }}>{v}</span>)}
       </div>
       <Tabel w={['12%', '88%']} head={['Langkah', 'Yang dilakukan']}
